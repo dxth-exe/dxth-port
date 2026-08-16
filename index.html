@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HOT.INX — Design Prototype</title>
+<meta name="description" content="HOT.INX design prototype — testing the visual language as an interactive interface. Not the production site." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/prototype.css">
+</head>
+<body>
+
+<!-- THRESHOLD — archival arrival beat, skippable, not a loading screen -->
+<div class="threshold" id="threshold" role="presentation"></div>
+
+<!-- FLOATING NAV — two compact clusters, not a conventional navbar -->
+<nav class="nav-mark" id="nav-mark" aria-label="HOT.INX"></nav>
+<div class="nav-cluster" id="nav-cluster"></div>
+<div class="nav-panel" id="nav-panel"></div>
+
+<main id="main">
+
+  <!-- COVER / HOMEPAGE INDEX — the hero image is a continuous field that
+       the numbered index sits over and emerges from, not a separate
+       banner followed by a hard break. -->
+  <section class="cover" id="cover-section" data-cursor-label="VIEW">
+    <div class="cover__field" id="cover-field" aria-hidden="true">
+      <div class="cover__artwork-stack" id="cover-artwork-stack"></div>
+      <div class="cover__field-holo" aria-hidden="true"></div>
+      <div class="cover__field-light" aria-hidden="true"></div>
+      <div class="cover__field-scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="container cover__content">
+      <div class="cover__meta-line" id="cover-meta-line"></div>
+      <h1 class="cover__masthead t-gothic">HOT.INX</h1>
+      <p class="cover__strap">Tattooing, leather &amp; craft objects, prints, and experimental work — an archive, catalogued as it's made.</p>
+      <div class="cover__artwork-tag" id="cover-artwork-tag"></div>
+
+      <div class="index-list" id="index-list" role="navigation" aria-label="Studio disciplines"></div>
+    </div>
+  </section>
+
+  <!-- GLASS WINDOW — the one glass content surface: "in this issue" / HOT.PRESS preview -->
+  <div class="glass-window" id="glass-window" data-cursor="interactive"></div>
+
+  <!-- ARCHIVE / GALLERY — an extension of the archive, not a portfolio grid.
+       Flat/sharp, with the metadata interaction, same visual language. -->
+  <section class="archive container" id="archive">
+    <div class="archive__head">
+      <div>
+        <span class="t-meta dim" id="archive-label"></span>
+        <h2 class="archive__title t-gothic" id="archive-title"></h2>
+      </div>
+      <span class="t-meta dim">HOVER OR TAP A PIECE FOR DETAIL</span>
+    </div>
+    <div class="archive-grid" id="archive-grid"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER — minimal, flat/archival. No glass, no new navigation tree. -->
+<footer class="site-footer container" id="site-footer"></footer>
+
+<script src="content/data.js"></script>
+<script src="js/threshold.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/archive.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Archive Record — HOT.INX</title>
+<meta name="description" content="HOT.INX archive record — individual work entry. Prototype content model test page." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/prototype.css">
+<link rel="stylesheet" href="css/record.css">
+</head>
+<body>
+
+<!-- FLOATING NAV — same component as the homepage, unmodified -->
+<nav class="nav-mark" id="nav-mark" aria-label="HOT.INX"></nav>
+<div class="nav-cluster" id="nav-cluster"></div>
+<div class="nav-panel" id="nav-panel"></div>
+
+<main id="main">
+  <div id="record-root"></div>
+</main>
+
+<footer class="site-footer container" id="site-footer"></footer>
+
+<!-- Site content (nav/footer data) — unchanged, homepage-frozen -->
+<script src="content/data.js"></script>
+<!-- New archive data model — additive, does not affect the homepage -->
+<script src="content/schema.js"></script>
+<script src="content/artists.js"></script>
+<script src="content/archive.js"></script>
+
+<script src="js/nav.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/record.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>

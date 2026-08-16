@@ -1,0 +1,141 @@
+/* ==========================================================================
+   HOT.INX — WORK / ARCHIVE RECORD PAGE
+   Additive stylesheet — new selectors only. Does not modify any rule in
+   prototype.css (nav, cursor, footer, glass-window are reused as-is).
+   Grammar unchanged: flat/sharp = archive content, glass reserved for
+   interface (nav only, on this page).
+   ========================================================================== */
+
+.record {
+  padding: calc(var(--space-8) + 2rem) 0 var(--space-9);
+}
+
+.record__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.record__tags { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.record__status {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  border: 1px solid var(--border-hairline);
+  padding: 2px 8px;
+}
+
+.record__title {
+  font-size: var(--size-display-lg);
+  margin: 0 0 var(--space-3);
+}
+
+.record__byline {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Cover — flat, sharp, matte. Archive-layer photography, no filters
+   beyond what the rest of the site already applies to work imagery. */
+.record__cover {
+  width: 100%;
+  aspect-ratio: 4/5;
+  max-height: 78vh;
+  overflow: hidden;
+  margin-bottom: var(--space-8);
+  cursor: none;
+}
+body.has-native-cursor .record__cover { cursor: pointer; }
+.record__cover img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(10%) contrast(1.05);
+}
+
+.record__body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-8);
+}
+@media (max-width: 900px) {
+  .record__body { grid-template-columns: 1fr; }
+}
+
+.record__description {
+  max-width: var(--container-editorial, 66ch);
+  font-family: var(--font-body);
+  font-size: var(--size-body-lg);
+  color: var(--color-ink-secondary);
+  line-height: 1.75;
+}
+
+/* Metadata — the archival "index card." Flat, opaque, mono, no blur. */
+.record__meta {
+  align-self: start;
+  border: 1px solid var(--border-hairline);
+  padding: var(--space-5);
+}
+.record__meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.record__meta-row:last-child { border-bottom: none; }
+.record__meta-row .k {
+  font-family: var(--font-mono); font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival); text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.record__meta-row .v {
+  font-family: var(--font-mono); font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-secondary);
+  text-align: right;
+}
+
+.record__press {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Detail gallery — flat, sharp, same material treatment as the cover */
+.record__gallery {
+  margin-top: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+.record__gallery img {
+  width: 100%;
+  filter: grayscale(10%) contrast(1.05);
+  cursor: none;
+}
+body.has-native-cursor .record__gallery img { cursor: pointer; }
+
+.record__back {
+  display: inline-block;
+  margin-top: var(--space-8);
+  font-family: var(--font-grotesk);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  cursor: none;
+}
+body.has-native-cursor .record__back { cursor: pointer; }
+.record__back:hover { color: var(--color-ink-primary); }

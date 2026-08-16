@@ -1,0 +1,101 @@
+/* ==========================================================================
+   HOT.INX — DESIGN TOKENS (Prototype v2)
+   Per HOT-INX-design-language-v2.md. No signal-red this pass — that's a
+   separate test. Grammar encoded here: glass/blur/round = interface,
+   flat/sharp = archive. Swap this file to reskin; components don't change.
+   ========================================================================== */
+
+:root {
+  /* ---- Foundation ---- */
+  --color-void: #0a0a0b;
+  --color-surface: #131315;
+  --color-surface-elevated: #1a1a1d;
+  --color-recessed: #060607;
+
+  /* ---- Ink (text) ---- */
+  --color-ink-primary: #ece7dc;      /* warm paper-white */
+  --color-ink-secondary: #9c9587;    /* muted secondary text */
+  --color-ink-muted: #5f594e;
+  --color-ink-inverse: #0a0a0b;
+
+  /* ---- Borders ---- */
+  --border-hairline: rgba(236, 231, 220, 0.10);
+  --border-strong: rgba(236, 231, 220, 0.24);
+  --border-chrome: rgba(210, 212, 216, 0.4);
+
+  /* ---- Chrome (restrained physical detail / thin rules only) ---- */
+  --chrome-highlight: #d6d8db;
+  --chrome-mid: #8b8d92;
+  --chrome-shadow: #3d3e42;
+
+  /* ---- Glass (interface layer ONLY) ---- */
+  --glass-fill: rgba(20, 20, 23, 0.52);
+  --glass-border: rgba(236, 231, 220, 0.14);
+  --glass-blur: 18px;
+  --glass-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 2px 0 rgba(236,231,220,0.05) inset;
+
+  /* ---- Holographic sheen (interaction feedback only, very restrained) ---- */
+  --holo-a: #7fe3d4;
+  --holo-b: #b48ce0;
+  --holo-c: #e2a3bd;
+  --holo-opacity-rest: 0;
+  --holo-opacity-active: 0.48; /* bumped per review (3rd pass): "subtle but clearly perceptible" during hover/cursor/nav-selected/interactive-artwork only — tune here */
+
+  /* ---- Typography ---- */
+  --font-gothic: 'UnifrakturCook', 'IM Fell English', serif;
+  --font-grotesk: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --size-display-xl: clamp(3.2rem, 8.6vw, 7.6rem);
+  --size-display-lg: clamp(2.2rem, 5vw, 3.6rem);
+  --size-heading: clamp(1.2rem, 2vw, 1.6rem);
+  --size-body-lg: 1.05rem;
+  --size-body: 0.95rem;
+  --size-meta: 0.72rem;
+  --size-meta-sm: 0.64rem;
+
+  --tracking-archival: 0.16em;
+  --tracking-wide: 0.05em;
+
+  /* ---- Spacing ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5rem;
+  --space-9: 7.5rem;
+
+  --gutter: clamp(1.25rem, 3.4vw, 3rem);
+
+  /* ---- Radius — interface only. Archive content stays 0. ---- */
+  --radius-interface: 3px;
+  --radius-interface-lg: 6px;
+
+  /* ---- Motion ---- */
+  --dur-instant: 90ms;
+  --dur-fast: 180ms;
+  --dur-base: 340ms;
+  --dur-slow: 620ms;
+  --dur-threshold: 1600ms;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-mechanical: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --z-archive: 1;
+  --z-glass: 50;
+  --z-nav: 100;
+  --z-threshold: 500;
+  --z-cursor: 999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms; --dur-fast: 0ms; --dur-base: 0ms;
+    --dur-slow: 0ms; --dur-threshold: 0ms;
+  }
+}
