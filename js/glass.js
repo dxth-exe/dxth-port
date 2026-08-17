@@ -21,7 +21,7 @@
     </div>
     <h3 class="glass-window__title t-gothic">${p.title}</h3>
     <p class="glass-window__body">${p.body}</p>
-    <a class="glass-window__cta" href="#" data-cursor="interactive" onclick="return false;">
+    <a class="glass-window__cta" href="${p.href || '#'}" data-cursor="interactive" data-cursor-label="HOT.PRESS — READ">
       ${p.cta} <span aria-hidden="true">→</span>
     </a>
   `;

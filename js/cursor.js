@@ -4,6 +4,11 @@
    sigils later without touching the interaction/state logic below.
    States: default, interactive, artwork (+label), dragging, stamping.
    Touch devices: no simulated cursor — see initTapBlips().
+
+   PASS 4: state detection moved from load-time element binding to
+   EVENT DELEGATION, so dynamically re-rendered content (the filterable
+   archive grid, the studio preview panel) gets identical cursor
+   behavior with no re-binding. Visual behavior is unchanged.
    ========================================================================== */
 
 (function () {
@@ -58,28 +63,30 @@
   }
   requestAnimationFrame(raf);
 
-  // Interactive elements: contraction/focus state
-  document.querySelectorAll('a, button, .piece, .index-row, [data-cursor="interactive"]').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('is-interactive'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('is-interactive'));
-  });
-
-  // Artwork: metadata label follows cursor
-  document.querySelectorAll('[data-cursor-label]').forEach(el => {
-    el.addEventListener('mouseenter', () => {
+  // Interactive + artwork states — delegated: recomputed on every
+  // element entry, so re-rendered content behaves identically.
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    const inter = t.closest('a, button, .piece, .index-row, [data-cursor="interactive"]');
+    cursor.classList.toggle('is-interactive', !!inter);
+    const labeled = t.closest('[data-cursor-label]');
+    if (labeled) {
       cursor.classList.add('is-artwork');
-      label.textContent = el.getAttribute('data-cursor-label');
-    });
-    el.addEventListener('mouseleave', () => cursor.classList.remove('is-artwork'));
+      label.textContent = labeled.getAttribute('data-cursor-label');
+    } else {
+      cursor.classList.remove('is-artwork');
+    }
   });
 
   // Draggable-feeling elements: subtle rotation while pointer is down + moving
-  document.querySelectorAll('[data-cursor-drag]').forEach(el => {
-    el.addEventListener('mousedown', (e) => {
+  document.addEventListener('mousedown', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t && t.closest('[data-cursor-drag]')) {
       isDown = true;
       dragStartAngle = 0;
       cursor.classList.add('is-dragging');
-    });
+    }
   });
   document.addEventListener('mousemove', (e) => {
     if (!isDown) return;

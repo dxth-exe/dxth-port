@@ -44,13 +44,24 @@
   }
 
   indexList.innerHTML = DATA.index.map(row => `
-    <a class="index-row" href="#archive" data-cursor="interactive" data-id="${row.id}">
+    <a class="index-row" href="index.html?filter=${row.id}#archive" data-cursor="interactive" data-id="${row.id}">
       <span class="index-row__sheen" aria-hidden="true"></span>
       <span class="index-row__num t-meta">${row.num}</span>
       <span class="index-row__title">${row.title}</span>
       <span class="index-row__meta t-meta dim">${row.meta}</span>
     </a>
   `).join('');
+
+  // Category → filtered archive (pass 4, item 2): rows carry a real
+  // ?filter route for cold arrivals, but on this page they apply the
+  // filter in place through the archive's single entry point and glide
+  // to the section — one archive, no reload, no per-category pages.
+  indexList.addEventListener('click', (e) => {
+    const row = e.target.closest('.index-row');
+    if (!row || !window.HIX_ARCHIVE_APPLY) return;
+    e.preventDefault();
+    window.HIX_ARCHIVE_APPLY(row.getAttribute('data-id'), true);
+  });
 
   const rows = Array.from(indexList.querySelectorAll('.index-row'));
   rows.forEach(row => {

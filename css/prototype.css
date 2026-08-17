@@ -65,6 +65,8 @@
 .nav-mark {
   position: fixed;
   top: var(--space-5); left: var(--gutter);
+  /* anchors the Phase B notice chip */
+  /* (no visual change) */
   z-index: var(--z-nav);
   display: flex; align-items: center; gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
@@ -78,6 +80,10 @@
 .nav-mark svg { width: 16px; height: 16px; opacity: 0.85; }
 .nav-mark span { font-family: var(--font-grotesk); font-size: var(--size-meta); letter-spacing: var(--tracking-wide); font-weight: 600; }
 .nav-mark span em { font-style: normal; color: var(--color-ink-secondary); font-weight: 400; }
+/* The mark is now a home link (refinement pass, item 2) — same visual
+   treatment, the anchor simply carries the existing layout. */
+.nav-mark__link { display: flex; align-items: center; gap: var(--space-2); cursor: none; }
+body.has-native-cursor .nav-mark__link { cursor: pointer; }
 
 .nav-cluster {
   position: fixed;
@@ -91,6 +97,21 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-interface);
   box-shadow: var(--glass-shadow);
+  /* INDEX presence (item 2): JS drives --index-opacity from scroll
+     direction; hover/focus always restores full presence. Restrained
+     transition, no new animation language. */
+  opacity: var(--index-opacity, 1);
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.nav-cluster:not(.is-hidden):hover,
+.nav-cluster:not(.is-hidden):focus-within { opacity: 1; }
+/* TOP / ORIENTATION MODE (pass 4, item 1): INDEX leaves entirely while
+   the primary nav is present — the two are never shown together. */
+.nav-cluster.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
 }
 .nav-cluster__coord {
   font-family: var(--font-mono);
@@ -191,6 +212,16 @@
 .cover__artwork-img.is-active { opacity: 1; }
 .cover:hover .cover__artwork-img.is-active { transform: scale(1.04); }
 
+/* Hero instrument (pass 4) — one restrained animated survey system.
+   Sits under the scrim so it dims naturally toward the index rows.
+   Ink comes from the canvas; presence is governed here. */
+.cover__instrument {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0.08;
+}
+
 /* Controlled dark gradient: image reads clearly through the hero text,
    then gradually loses visibility across the index rows, landing on
    solid void by the time the index ends — so the page naturally
@@ -235,6 +266,70 @@
   z-index: 3;
   padding: calc(var(--space-8) + 2rem) 0 var(--space-6);
 }
+
+/* GLOBAL PRIMARY NAVIGATION (refinement pass 3, item 1) — one
+   implementation for every page, rendered by nav.js. Upper-middle,
+   between the mark (left) and INDEX (right). Same link treatment the
+   hero nav carried; no bar, no glass. Presence is driven by the calm
+   scroll state machine in nav.js — restrained opacity/offset only. */
+.nav-primary {
+  position: fixed;
+  top: calc(var(--space-5) + var(--space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  white-space: nowrap;
+  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
+}
+.nav-primary.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-8px);
+  pointer-events: none;
+}
+.nav-primary a {
+  font-family: var(--font-grotesk);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+  transition: color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .nav-primary a { cursor: pointer; }
+.nav-primary a:hover { color: var(--color-ink-primary); }
+.nav-primary__sep { color: var(--color-ink-muted); }
+
+/* Narrow viewports: the center of the top row belongs to the mark and
+   INDEX — the primary nav drops to a calm second row. */
+@media (max-width: 900px) {
+  .nav-primary { top: 68px; }
+}
+
+/* Graceful Phase B indication for the mark's double gesture — flat mono
+   chip, same material as the cursor label. */
+.nav-mark { flex-wrap: wrap; }
+.nav-mark-notice {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-secondary);
+  background: var(--color-recessed);
+  border: 1px solid var(--border-hairline);
+  padding: 3px 8px;
+  opacity: 0;
+  transform: translateY(-3px);
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
+}
+.nav-mark-notice.is-shown { opacity: 1; transform: translateY(0); }
 
 .cover__meta-line {
   position: relative;
@@ -329,7 +424,11 @@ body.has-native-cursor .index-row { cursor: pointer; }
   position: relative;
   z-index: var(--z-glass);
   max-width: 420px;
-  margin: calc(var(--space-8) * -1) auto var(--space-8);
+  /* REVISION (Phase A pass 2, item 1): previously pulled upward with a
+     negative top margin, which overlapped the 04/Experimental index row.
+     Intended hierarchy is 01–04 rows, THEN this tile in its own space.
+     Positioning only — the tile design itself is unchanged. */
+  margin: var(--space-7) auto var(--space-8);
   background: var(--glass-fill);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -338,9 +437,8 @@ body.has-native-cursor .index-row { cursor: pointer; }
   box-shadow: var(--glass-shadow);
   padding: var(--space-5);
 }
-@media (max-width: 900px) {
-  .glass-window { margin-top: var(--space-6); }
-}
+/* (Phase A pass 2: mobile margin-top override removed — it existed only
+   to counter the old negative top margin, which no longer exists.) */
 .glass-window__head {
   display: flex; justify-content: space-between; align-items: baseline;
   margin-bottom: var(--space-3);
@@ -382,6 +480,51 @@ body.has-native-cursor .index-row { cursor: pointer; }
   margin-top: var(--space-2);
 }
 
+/* Archive filter row (pass 4, item 2) — compact, mono, one active
+   state. Selected filter carries the sanctioned selected-navigation
+   holo underline shared with the nav panel. */
+.archive-filter {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+.archive-filter a {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-bottom: 3px;
+  transition: color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .archive-filter a { cursor: pointer; }
+.archive-filter a:hover { color: var(--color-ink-secondary); }
+.archive-filter a.is-active { color: var(--color-ink-primary); }
+.archive-filter a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--holo-a), var(--holo-b), var(--holo-c));
+  opacity: calc(var(--holo-opacity-active) * 0.85);
+}
+.archive-filter__sep { color: var(--color-ink-muted); opacity: 0.5; }
+
+/* graceful empty state — flat archival notice, never a broken grid */
+.archive-empty {
+  border: 1px solid var(--border-hairline);
+  padding: var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -389,8 +532,111 @@ body.has-native-cursor .index-row { cursor: pointer; }
   background: var(--border-hairline);
   border: 1px solid var(--border-hairline);
 }
-@media (max-width: 980px) { .archive-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .archive-grid { grid-template-columns: 1fr; } }
+/* Filtered views rarely fill the last row — the container's hairline
+   background would read as an empty slab behind missing cells, so
+   sparse (filtered) grids carry hairlines on the pieces instead.
+   The full unfiltered grid keeps the approved treatment untouched. */
+.archive-grid.is-sparse {
+  background: transparent;
+  border: none;
+}
+.archive-grid.is-sparse .piece {
+  outline: 1px solid var(--border-hairline);
+  outline-offset: -1px;
+}
+.archive-grid.is-sparse .archive-empty { outline: none; }
+@media (max-width: 980px) { /* Archive filter row (pass 4, item 2) — compact, mono, one active
+   state. Selected filter carries the sanctioned selected-navigation
+   holo underline shared with the nav panel. */
+.archive-filter {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+.archive-filter a {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-bottom: 3px;
+  transition: color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .archive-filter a { cursor: pointer; }
+.archive-filter a:hover { color: var(--color-ink-secondary); }
+.archive-filter a.is-active { color: var(--color-ink-primary); }
+.archive-filter a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--holo-a), var(--holo-b), var(--holo-c));
+  opacity: calc(var(--holo-opacity-active) * 0.85);
+}
+.archive-filter__sep { color: var(--color-ink-muted); opacity: 0.5; }
+
+/* graceful empty state — flat archival notice, never a broken grid */
+.archive-empty {
+  border: 1px solid var(--border-hairline);
+  padding: var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.archive-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { /* Archive filter row (pass 4, item 2) — compact, mono, one active
+   state. Selected filter carries the sanctioned selected-navigation
+   holo underline shared with the nav panel. */
+.archive-filter {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+.archive-filter a {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-bottom: 3px;
+  transition: color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .archive-filter a { cursor: pointer; }
+.archive-filter a:hover { color: var(--color-ink-secondary); }
+.archive-filter a.is-active { color: var(--color-ink-primary); }
+.archive-filter a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--holo-a), var(--holo-b), var(--holo-c));
+  opacity: calc(var(--holo-opacity-active) * 0.85);
+}
+.archive-filter__sep { color: var(--color-ink-muted); opacity: 0.5; }
+
+/* graceful empty state — flat archival notice, never a broken grid */
+.archive-empty {
+  border: 1px solid var(--border-hairline);
+  padding: var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.archive-grid { grid-template-columns: 1fr; } }
 
 .piece {
   position: relative;
@@ -515,6 +761,46 @@ body.has-native-cursor .piece { cursor: pointer; }
 @keyframes hix-tap-blip {
   0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0.9; }
   100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------ */
+/* CONTACT — canonical, homepage only. Flat/archival section grammar    */
+/* shared with the archive head. No glass, no new interaction.          */
+/* ------------------------------------------------------------------ */
+
+.contact {
+  padding: 0 0 var(--space-9);
+}
+.contact__head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.contact__title { font-size: 1.9rem; margin-top: var(--space-2); }
+.contact__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+}
+.contact__email {
+  font-family: var(--font-grotesk);
+  font-size: var(--size-heading);
+  font-weight: 500;
+  color: var(--color-ink-primary);
+  cursor: none;
+}
+body.has-native-cursor .contact__email { cursor: pointer; }
+.contact__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .contact__lines { text-align: left; }
 }
 
 /* ------------------------------------------------------------------ */

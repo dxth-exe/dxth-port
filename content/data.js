@@ -11,32 +11,71 @@ window.HIX_CONTENT = {
   },
 
   nav: [
-    { label: "Work", href: "#archive" },
-    { label: "Studio", href: "#" },
-    { label: "Booking", href: "#" },
-    { label: "Hot.Press", href: "#press" },
-    { label: "Contact", href: "#" },
+    /* INDEX panel entries — hrefs page-absolute so the same nav
+       component works from every page. Contact is canonical: the
+       homepage Contact section (item 4). */
+    { label: "Work", href: "index.html#archive" },
+    { label: "Studio", href: "studio.html" },
+    { label: "Booking", href: "bookings.html" },
+    { label: "Hot.Press", href: "press.html?slug=permanent-marks" },
+    { label: "Contact", href: "index.html#contact" },
   ],
+
+  /* GLOBAL primary navigation (refinement pass 3, item 1) — rendered by
+     nav.js as persistent UI on every page, upper-middle of the
+     viewport. Visible on load; leaves calmly when scrolling beyond the
+     opening viewport; returns after a meaningful upward scroll. NOT
+     homepage content. HOT.PRESS is deliberately absent: it is an
+     editorial pathway, not a primary destination. Bookings has no page
+     yet — inert until briefed. */
+  primaryNav: [
+    { label: "Work", href: "index.html#archive" },
+    { label: "Studio", href: "studio.html" },
+    { label: "Bookings", href: "bookings.html" },
+    { label: "Contact", href: "index.html#contact" },
+  ],
+
+  /* Footer navigation — HOT.PRESS intentionally removed as a primary
+     footer destination; it remains reachable through the editorial
+     pathways (press teaser, studio preview, INDEX). (Item 9.) */
+  footerNav: [
+    { label: "Work", href: "index.html#archive" },
+    { label: "Studio", href: "studio.html" },
+    { label: "Booking", href: "bookings.html" },
+    { label: "Contact", href: "index.html#contact" },
+  ],
+
+  /* Canonical Contact section — lives ONCE, at the end of the Work/home
+     page (item 4). Every CONTACT link on every page resolves here. */
+  contact: {
+    label: "05 / CONTACT",
+    title: "Contact",
+    email: "studio@hot-inx.example",
+    lines: [
+      "06.524°N, 03.379°E — LAGOS",
+      "BY APPOINTMENT — SEE BOOKINGS",
+    ],
+  },
 
   index: [
     {
       id: "tattoo", num: "01", title: "Tattoo", meta: "Custom blackwork & fine-line",
-      artwork: "https://picsum.photos/seed/hotinx-proto-hero/2000/860",
+      artwork: "assets/hero/hero-tattoo.jpg",
       tag: "SABLE LINE — 2025 — BLACKWORK",
     },
     {
       id: "craft", num: "02", title: "Craft", meta: "Leather, hand-built in studio",
-      artwork: "https://picsum.photos/seed/hotinx-proto-craft/2000/860",
+      artwork: "assets/hero/hero-craft.jpg",
       tag: "VESSEL NO. 04 — 2025 — LEATHER",
     },
     {
       id: "prints", num: "03", title: "Prints", meta: "Small-run archival editions",
-      artwork: "https://picsum.photos/seed/hotinx-proto-prints/2000/860",
+      artwork: "assets/hero/hero-prints.jpg",
       tag: "ARCHIVAL PRINT 002 — 2024 — RISOGRAPH",
     },
     {
       id: "experimental", num: "04", title: "Experimental", meta: "Uncatalogued material studies",
-      artwork: "https://picsum.photos/seed/hotinx-proto-exp/2000/860",
+      artwork: "assets/hero/hero-experimental.jpg",
       tag: "CORROSION STUDY — 2025 — ETCHED STEEL",
     },
   ],
@@ -44,7 +83,7 @@ window.HIX_CONTENT = {
   /* First index entry's artwork/tag is the hero's resting state. */
   heroArtwork: {
     id: "tattoo",
-    src: "https://picsum.photos/seed/hotinx-proto-hero/2000/860",
+    src: "assets/hero/hero-tattoo.jpg",
     tag: "SABLE LINE — 2025 — BLACKWORK",
   },
 
@@ -60,6 +99,8 @@ window.HIX_CONTENT = {
     title: "Permanent Marks",
     body: "Exploring the intersection of body, ink, and identity — a record of the marks that remain. In development.",
     cta: "Read Issue 01",
+    /* real destination for the CTA — resolves to press.html (Phase A pass 2) */
+    href: "press.html?slug=permanent-marks",
     pages: 4,
   },
 

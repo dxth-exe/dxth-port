@@ -9,7 +9,9 @@
   const el = document.getElementById('site-footer');
   if (!el || !DATA || !DATA.footer) return;
 
-  const navLinks = (DATA.nav || []).map(item => `<a href="${item.href}">${item.label}</a>`).join('');
+  /* Item 8: the footer presents footerNav (no HOT.PRESS as a primary
+     destination); falls back to the full nav if footerNav is absent. */
+  const navLinks = (DATA.footerNav || DATA.nav || []).map(item => `<a href="${item.href}">${item.label}</a>`).join('');
 
   el.innerHTML = `
     <nav class="site-footer__nav" aria-label="Footer">${navLinks}</nav>

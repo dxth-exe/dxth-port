@@ -1,0 +1,460 @@
+/* ==========================================================================
+   HOT.INX — STUDIO (Phase A)
+   Same grammar as the rest of the prototype:
+   sharp / flat = archive (hero field, entity cards, preview panel),
+   glass / rounded = interface (the Enter Profile control only),
+   chrome = thin rules (the connector), holo = interaction-gated.
+   Every value below comes from tokens.css.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* STUDIO HERO — monumental statement over a flat architectural field  */
+/* ------------------------------------------------------------------ */
+
+.studio-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(540px, 88vh, 920px);
+  display: flex;
+  align-items: flex-end;
+}
+
+.studio-hero__field { position: absolute; inset: 0; z-index: 0; }
+.studio-hero__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  /* archive layer: flat, sharp — same treatment family as the cover */
+  filter: grayscale(25%) contrast(1.08);
+  transform: scale(1.02);
+  transition: transform var(--dur-slow) var(--ease-standard);
+}
+.studio-hero:hover .studio-hero__img { transform: scale(1.035); }
+
+/* image clear behind the statement, easing into void so the page
+   continues into the registry rather than cutting — the same bleed
+   relationship as the homepage hero/index. */
+.studio-hero__scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(6,6,7,0.34) 0%,
+    rgba(6,6,7,0.42) 40%,
+    rgba(6,6,7,0.66) 72%,
+    rgba(6,6,7,0.9) 92%,
+    var(--color-void) 100%
+  );
+}
+
+/* cursor-tracked light + holo tint — identical pattern to the cover
+   field; interaction-only, intensity from --holo-opacity-active. */
+.studio-hero__light {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(460px circle at var(--lx, 50%) var(--ly, 50%), rgba(236,231,220,0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.studio-hero:hover .studio-hero__light { opacity: 1; }
+
+.studio-hero__holo {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(460px circle at var(--lx, 50%) var(--ly, 50%), var(--holo-a), var(--holo-c) 42%, transparent 70%);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+.studio-hero:hover .studio-hero__holo { opacity: calc(var(--holo-opacity-active) * 0.5); }
+
+.studio-hero__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: calc(var(--space-8) + 2.5rem) 0 var(--space-7);
+}
+
+.studio-hero__meta-line {
+  display: flex; gap: var(--space-5); flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+.studio-hero__meta-line span { text-shadow: 0 1px 2px rgba(0,0,0,0.85); }
+
+/* Statement — grotesk caps carry the sentence; the single gothic word
+   is the display moment, per the two-role type system. */
+.studio-hero__statement {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--space-5);
+}
+.studio-hero__line {
+  font-family: var(--font-grotesk);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 7.2vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+}
+.studio-hero__line--gothic {
+  font-size: clamp(2.9rem, 8.6vw, 7.6rem);
+  text-transform: none;
+  margin-top: 0.04em;
+}
+
+.studio-hero__strap {
+  max-width: 44ch;
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  line-height: 1.9;
+  margin-bottom: var(--space-6);
+}
+
+.studio-hero__cue { display: inline-block; }
+
+/* PREVIEW HERE — the statement's editorial cue (item 3). Mono meta
+   treatment kept; now interactive. */
+button.studio-hero__cue {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-archival);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor button.studio-hero__cue { cursor: pointer; }
+button.studio-hero__cue:hover,
+button.studio-hero__cue[aria-expanded="true"] {
+  color: var(--color-ink-primary);
+  border-color: var(--border-strong);
+}
+
+/* Editorial preview card — the ONE glass content surface on this page,
+   same publication-card language as the HOT.PRESS teaser (its inner
+   elements reuse the glass-window__* classes verbatim). Enters from the
+   right edge of the page; not a modal: no overlay, no scroll lock. */
+.studio-press-card {
+  position: absolute;
+  z-index: 4;
+  right: var(--gutter);
+  bottom: var(--space-7);
+  width: min(380px, calc(100% - var(--gutter) * 2));
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-interface-lg);
+  box-shadow: var(--glass-shadow);
+  padding: var(--space-5);
+  opacity: 0;
+  transform: translateX(28px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-entrance),
+    transform var(--dur-base) var(--ease-entrance),
+    visibility 0s linear var(--dur-base);
+}
+.studio-press-card.is-open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity var(--dur-base) var(--ease-entrance),
+    transform var(--dur-base) var(--ease-entrance),
+    visibility 0s;
+}
+
+/* Future 3D-issue relationship (items 3/7) — architecturally present,
+   deliberately inactive. Quiet mono line, no link affordance. */
+.studio-press-card__future {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--size-meta-sm);
+}
+
+@media (max-width: 640px) {
+  .studio-press-card { bottom: var(--space-5); }
+}
+
+/* ------------------------------------------------------------------ */
+/* ENTITY SELECTOR                                                     */
+/* ------------------------------------------------------------------ */
+
+.entity-selector {
+  padding: var(--space-7) 0 var(--space-9);
+}
+
+.entity-selector__head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.entity-selector__title { font-size: 1.9rem; margin-top: var(--space-2); }
+
+/* ---- Rail — flat, sharp cards, hairline-separated like the archive grid */
+.entity-rail {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+
+.entity-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  background: var(--color-void);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  cursor: none;
+}
+body.has-native-cursor .entity-card { cursor: pointer; }
+
+.entity-card__img {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(10%) contrast(1.05) brightness(0.82);
+  transform: scale(1.01);
+  transition: filter var(--dur-base) var(--ease-standard), transform var(--dur-slow) var(--ease-standard);
+}
+.entity-card.is-active .entity-card__img,
+.entity-card.is-selected .entity-card__img {
+  filter: grayscale(0%) contrast(1.08) brightness(1);
+  transform: scale(1.04);
+}
+
+/* holo sheen — interaction-only, tracks the real cursor, shared token */
+.entity-card__sheen {
+  position: absolute; inset: 0; z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    var(--holo-b) 0%,
+    var(--holo-a) 35%,
+    transparent 65%
+  );
+  mix-blend-mode: color-dodge;
+  transition: opacity var(--dur-base) var(--ease-standard);
+}
+/* gated to a real hover only — the at-rest active/previewed card gets
+   image + ink emphasis, never ambient holo */
+.entity-card:hover .entity-card__sheen { opacity: var(--holo-opacity-active); }
+
+.entity-card__num {
+  position: absolute; top: var(--space-3); left: var(--space-3);
+  color: var(--color-ink-muted);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.entity-card.is-active .entity-card__num,
+.entity-card.is-selected .entity-card__num { color: var(--color-ink-secondary); }
+
+.entity-card__kind {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+}
+
+.entity-card__id {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: var(--space-6) var(--space-3) var(--space-3);
+  background: linear-gradient(to top, rgba(6,6,7,0.88), transparent);
+}
+.entity-card__name {
+  font-family: var(--font-grotesk);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.entity-card.is-active .entity-card__name,
+.entity-card.is-selected .entity-card__name { color: var(--color-ink-primary); }
+
+/* selected state — committed, stronger than hover: ink frame plus a
+   thin holo baseline (holo on selected navigation is a sanctioned use) */
+.entity-card.is-selected { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.entity-card.is-selected::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, var(--holo-a), var(--holo-b), var(--holo-c));
+  opacity: calc(var(--holo-opacity-active) * 0.85);
+}
+.entity-card__selected-tag {
+  position: absolute; top: var(--space-6); left: var(--space-3);
+  color: var(--color-ink-primary);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+.entity-card.is-selected .entity-card__selected-tag { opacity: 1; transform: translateY(0); }
+
+/* ---- Connector — one thin chrome rule tracking the active card ---- */
+.entity-connector {
+  position: relative;
+  height: var(--space-6);
+}
+.entity-connector::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--connector-x, 10%);
+  width: 1px;
+  background: linear-gradient(to bottom, var(--chrome-highlight), var(--chrome-shadow));
+  opacity: 0.55;
+  transition: left var(--dur-base) var(--ease-mechanical);
+}
+
+/* ---- Preview — FLAT archival panel. Deliberately not glass, not a
+   modal: information emerging beneath the selected card, in the same
+   material as the archive's metadata strips. ---- */
+.entity-preview {
+  background: var(--color-recessed);
+  border: 1px solid var(--border-hairline);
+  padding: var(--space-5);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-base) var(--ease-entrance), transform var(--dur-base) var(--ease-entrance);
+}
+.entity-preview.is-in { opacity: 1; transform: translateY(0); }
+
+.entity-preview__grid {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr minmax(220px, 280px);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.entity-preview__portrait {
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.entity-preview__portrait img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  filter: grayscale(10%) contrast(1.05);
+  border: 1px solid var(--border-hairline);
+}
+
+.entity-preview__name { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: var(--space-2); }
+.entity-preview__role { display: block; margin-bottom: var(--space-4); }
+
+.entity-preview__disciplines {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.entity-preview__disciplines span {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-secondary);
+  border: 1px solid var(--border-hairline);
+  padding: 3px 8px;
+}
+
+.entity-preview__practice {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  color: var(--color-ink-secondary);
+  line-height: 1.7;
+  max-width: 52ch;
+}
+
+.entity-preview__aside {
+  display: flex; flex-direction: column; gap: var(--space-4);
+}
+
+.entity-meta { display: flex; flex-direction: column; gap: var(--space-2); }
+.entity-meta__row {
+  display: flex; justify-content: space-between; gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.entity-meta__row .k {
+  font-family: var(--font-mono); font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival); text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.entity-meta__row .v {
+  font-family: var(--font-mono); font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival); text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  text-align: right;
+}
+
+/* Enter Profile — the one interface-layer element in the panel: glass,
+   rounded, per the material grammar. */
+.entity-preview__enter {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-grotesk);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-interface);
+  padding: var(--space-3) var(--space-4);
+}
+.entity-preview__enter::after {
+  content: "";
+  position: absolute; left: var(--space-4); right: var(--space-4); bottom: 6px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--holo-a), var(--holo-b), var(--holo-c));
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+.entity-preview__enter:hover::after { opacity: var(--holo-opacity-active); }
+.entity-preview__enter[data-selected="true"] { border-color: var(--border-strong); }
+
+.entity-preview__phase-note { text-align: right; }
+
+/* ------------------------------------------------------------------ */
+/* Responsive — tablet & touch: the rail becomes a swipeable strip     */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 1080px) {
+  .entity-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(200px, 38vw, 260px);
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .entity-rail::-webkit-scrollbar { display: none; }
+  .entity-card { scroll-snap-align: start; }
+
+  .entity-preview__grid {
+    grid-template-columns: minmax(120px, 160px) 1fr;
+  }
+  .entity-preview__aside { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .studio-hero { min-height: clamp(480px, 78vh, 640px); }
+  .studio-hero__strap { max-width: 34ch; }
+
+  .entity-rail { grid-auto-columns: clamp(180px, 62vw, 240px); }
+
+  .entity-preview { padding: var(--space-4); }
+  .entity-preview__grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .entity-preview__portrait { max-width: 200px; }
+  .entity-preview__phase-note { text-align: left; }
+}

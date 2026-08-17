@@ -61,17 +61,30 @@
     <div class="archive-grid" id="archive-grid"></div>
   </section>
 
+  <!-- CONTACT — the canonical contact destination for the whole site
+       (refinement pass 3, item 4). Lives once, at the end of the Work
+       page; every CONTACT link on every page resolves to this anchor.
+       Flat/archival, no glass, no new interaction. -->
+  <section class="contact container" id="contact"></section>
+
 </main>
 
 <!-- FOOTER — minimal, flat/archival. No glass, no new navigation tree. -->
 <footer class="site-footer container" id="site-footer"></footer>
 
 <script src="content/data.js"></script>
+<!-- Archive data model — additive; the grid now renders from it so each
+     piece links to its record page by slug -->
+<script src="content/schema.js"></script>
+<script src="content/artists.js"></script>
+<script src="content/archive.js"></script>
 <script src="js/threshold.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/cover.js"></script>
+<script src="js/instrument.js"></script>
 <script src="js/glass.js"></script>
 <script src="js/archive.js"></script>
+<script src="js/contact.js"></script>
 <script src="js/footer.js"></script>
 <script src="js/cursor.js"></script>
 </body>

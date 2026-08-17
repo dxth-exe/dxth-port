@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio — HOT.INX</title>
+<meta name="description" content="HOT.INX Studio — who is making the work, and who exists within the HOT.INX network. Phase A: entity index." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/prototype.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+
+<!-- FLOATING NAV — same component as the homepage, unmodified -->
+<nav class="nav-mark" id="nav-mark" aria-label="HOT.INX"></nav>
+<div class="nav-cluster" id="nav-cluster"></div>
+<div class="nav-panel" id="nav-panel"></div>
+
+<main id="main">
+
+  <!-- STUDIO HERO — editorial, monumental. Same field grammar as the
+       homepage cover: flat sharp image + controlled scrim, statement
+       typography over it. Archive layer, no glass. -->
+  <section class="studio-hero" id="studio-hero" data-cursor-label="STUDIO"></section>
+
+  <!-- ENTITY SELECTOR — the registry rail + contextual preview.
+       Cards are archive-layer (flat/sharp); the preview is a flat
+       archival panel emerging beneath the active card, not a modal. -->
+  <section class="entity-selector container" id="entity-selector" aria-label="HOT.INX entities"></section>
+
+</main>
+
+<footer class="site-footer container" id="site-footer"></footer>
+
+<!-- Site content (nav/footer data) — unchanged, homepage-frozen -->
+<script src="content/data.js"></script>
+<!-- Archive data model — read-only here, used for entity work counts -->
+<script src="content/schema.js"></script>
+<script src="content/artists.js"></script>
+<script src="content/archive.js"></script>
+<!-- Editorial model — the hero statement's article preview reads from it -->
+<script src="content/press.js"></script>
+<!-- Studio entity registry — new, additive -->
+<script src="content/entities.js"></script>
+
+<script src="js/nav.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/cursor.js"></script>
+</body>
+</html>
