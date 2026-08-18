@@ -51,9 +51,9 @@
    ========================================================================== */
 
 window.HIX_ARCHIVE_CATEGORIES = [
-  { id: "tattoo",       label: "Tattoo" },
   { id: "craft",        label: "Craft" },
   { id: "prints",       label: "Prints" },
+  { id: "press",        label: "Press" },
   { id: "experimental", label: "Experimental" },
 ];
 

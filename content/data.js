@@ -14,10 +14,8 @@ window.HIX_CONTENT = {
     /* INDEX panel entries — hrefs page-absolute so the same nav
        component works from every page. Contact is canonical: the
        homepage Contact section (item 4). */
-    { label: "Work", href: "index.html#archive" },
-    { label: "Studio", href: "studio.html" },
-    { label: "Booking", href: "index.html#dxtr-booking" },
-    { label: "Hot.Press", href: "press.html?slug=permanent-marks" },
+    { label: "Bookings", href: "index.html#dxtr-booking" },
+    { label: "HOT.INX", href: "index.html#archive", filter: "" },
     { label: "Contact", href: "index.html#contact" },
   ],
 
@@ -29,9 +27,8 @@ window.HIX_CONTENT = {
      editorial pathway, not a primary destination. Bookings has no page
      yet — inert until briefed. */
   primaryNav: [
-    { label: "Work", href: "index.html#archive" },
-    { label: "Studio", href: "studio.html" },
     { label: "Bookings", href: "index.html#dxtr-booking" },
+    { label: "HOT.INX", href: "index.html#archive", filter: "" },
     { label: "Contact", href: "index.html#contact" },
   ],
 
@@ -39,8 +36,7 @@ window.HIX_CONTENT = {
      footer destination; it remains reachable through the editorial
      pathways (press teaser, studio preview, INDEX). (Item 9.) */
   footerNav: [
-    { label: "Work", href: "index.html#archive" },
-    { label: "Studio", href: "studio.html" },
+    { label: "HOT.INX", href: "index.html#archive", filter: "" },
     { label: "Booking", href: "index.html#dxtr-booking" },
     { label: "Contact", href: "index.html#contact" },
   ],
@@ -102,6 +98,22 @@ window.HIX_CONTENT = {
     /* real destination for the CTA — resolves to press.html (Phase A pass 2) */
     href: "press.html?slug=permanent-marks",
     pages: 4,
+  },
+
+  /* FEATURED HERO (correction pass, item 5) — the homepage hero is
+     conceptually a "featured / current record" slot, not permanently
+     tied to Studio. Today it features the Studio threshold image and
+     the "Into the / Jet Black." statement; a future pass can swap this
+     to a new artwork, a major work, or a HOT.PRESS release by editing
+     ONLY this object — js/cover.js renders it into the existing,
+     UNCHANGED hero markup/classes. No visual change from this pass. */
+  heroFeatured: {
+    image: { src: "assets/studio/studio-hero-threshold.jpg", alt: "" },
+    lines: [
+      { text: "Into the", gothic: false },
+      { text: "Jet Black.", gothic: true },
+    ],
+    strap: "Ink as the architecture of permanence — tattoo, image, object and direction, catalogued as the work is made.",
   },
 
   archive: {

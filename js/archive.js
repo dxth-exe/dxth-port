@@ -68,6 +68,37 @@
   `;
   }
 
+  /* Editorial entries (item 7/8/11) — the archive can hold works AND
+     publications. Reuses the EXISTING issue.type field from
+     content/press.js (no new taxonomy) for the RESIDUAL ECHO/HOT.PRESS
+     distinction; reuses the exact .piece card grammar so it sits in the
+     grid without a second visual language. Links straight into the
+     article — the archive entry itself is the "enter the article"
+     action. Shown in the unfiltered (ALL) view and under the PRESS
+     filter — PRESS is a real category chip (content/schema.js), sourced
+     from editorial entries instead of work records rather than forcing
+     articles to pretend to be physical works. */
+  function editorialPieceHTML(issue) {
+    const artwork = window.getIssueArtwork ? window.getIssueArtwork(issue) : null;
+    const cover = artwork ? window.getCoverImage(artwork) : null;
+    const catLabel = issue.type === 'visual' ? 'RESIDUAL ECHO' : 'HOT.PRESS';
+    return `
+    <a class="piece piece--editorial" href="press.html?slug=${issue.slug}" data-cursor="interactive" data-cursor-label="${catLabel} — READ ARTICLE">
+      <span class="piece__label">${catLabel}</span>
+      <img class="piece__img" src="${cover ? cover.src : ''}" alt="${cover ? cover.alt : issue.title}" loading="lazy" />
+      <div class="piece__meta">
+        <div class="piece__title">${issue.title}</div>
+        <div class="piece__rows">
+          <div><span class="k">Type</span><span class="v">Written</span></div>
+          <div><span class="k">Issue</span><span class="v">${issue.issue}</span></div>
+          <div><span class="k">Edition</span><span class="v">${issue.meta.edition || '—'}</span></div>
+          <div><span class="k">Enter</span><span class="v">Read Article →</span></div>
+        </div>
+      </div>
+    </a>
+  `;
+  }
+
   function render(filterId) {
     activeFilter = filterId || null;
     const cat = categories.find(c => c.id === activeFilter);
@@ -80,9 +111,12 @@
       a.classList.toggle('is-active', (a.getAttribute('data-filter') || null) === activeFilter);
     });
 
-    const works = activeFilter ? window.getWorkByCategory(activeFilter) : window.getAllWork();
+    const works = activeFilter === 'press' ? [] : (activeFilter ? window.getWorkByCategory(activeFilter) : window.getAllWork());
+    const editorial = (!activeFilter || activeFilter === 'press')
+      ? ((window.getEditorialByType ? window.getEditorialByType('written') : []))
+      : [];
 
-    if (!works.length) {
+    if (!works.length && !editorial.length) {
       // graceful empty state — never a broken/blank grid
       grid.classList.add('is-sparse');
       grid.innerHTML = `
@@ -96,7 +130,7 @@
     }
 
     grid.classList.toggle('is-sparse', !!activeFilter);
-    grid.innerHTML = works.map(pieceHTML).join('');
+    grid.innerHTML = works.map(pieceHTML).join('') + editorial.map(editorialPieceHTML).join('');
     bindTouch();
   }
 

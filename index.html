@@ -32,10 +32,10 @@
        banner followed by a hard break. -->
   <section class="cover" id="cover-section" data-cursor-label="VIEW">
     <div class="cover__field" id="cover-field" aria-hidden="true">
-      <!-- The actual Studio hero image, reused as-is (not recreated).
-           Studio's own hero/page is untouched — this is a second <img>
-           reference to the same existing asset. -->
-      <img class="cover__field-img" src="assets/studio/studio-hero-threshold.jpg" alt="" />
+      <!-- Populated by js/cover.js from HIX_CONTENT.heroFeatured — the
+           actual Studio hero image today, swappable via that one data
+           object later without touching this markup. -->
+      <img class="cover__field-img" id="cover-field-img" src="" alt="" />
       <div class="cover__field-holo" aria-hidden="true"></div>
       <div class="cover__field-light" aria-hidden="true"></div>
       <div class="cover__field-scrim" aria-hidden="true"></div>
@@ -43,11 +43,8 @@
 
     <div class="container cover__content">
       <div class="cover__meta-line" id="cover-meta-line"></div>
-      <h1 class="cover__hero-statement">
-        <span class="studio-hero__line">Into the</span>
-        <span class="studio-hero__line studio-hero__line--gothic t-gothic">Jet Black.</span>
-      </h1>
-      <p class="cover__strap">Ink as the architecture of permanence — tattoo, image, object and direction, catalogued as the work is made.</p>
+      <h1 class="cover__hero-statement" id="cover-hero-statement"></h1>
+      <p class="cover__strap" id="cover-strap"></p>
 
       <!-- Hero action — PREVIEW HERE only. Booking now lives entirely in
            the Artist section immediately below, which is the natural

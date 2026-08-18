@@ -698,6 +698,12 @@ body.has-native-cursor .piece { cursor: pointer; }
   color: var(--color-ink-secondary);
 }
 
+/* Editorial entries (item 7/8/11) — same .piece grammar, one quiet
+   distinction: the category chip reads full ink instead of secondary,
+   so HOT.PRESS/RESIDUAL ECHO entries are legible as a different kind of
+   record without a badge, border, or color accent. */
+.piece--editorial .piece__label { color: var(--color-ink-primary); }
+
 /* Metadata reveal — FLAT archival strip, opaque, no blur. This is the
    one representative metadata interaction. Deliberately not glass. */
 .piece__meta {

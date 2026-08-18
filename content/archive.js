@@ -16,7 +16,7 @@ window.HIX_ARCHIVE = {
     {
       slug: "sable-line",
       title: "Sable Line",
-      category: "tattoo",
+      category: "craft",
       year: 2025,
       medium: "Ink on skin",
       description: "A freehand blackwork back piece built across four sessions, developed from a custom stencil rather than a fixed flash reference. Linework was allowed to shift with the body's movement during tattooing rather than being locked to a single static pose.",
@@ -80,7 +80,7 @@ window.HIX_ARCHIVE = {
     {
       slug: "coldwater",
       title: "Coldwater",
-      category: "tattoo",
+      category: "craft",
       year: 2024,
       medium: "Ink on skin",
       description: "Single-session fine-line forearm piece worked from a client-supplied photograph, reduced to its structural lines before stenciling. Documented immediately after healing rather than fresh.",

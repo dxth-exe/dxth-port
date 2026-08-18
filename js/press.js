@@ -154,6 +154,11 @@
       <p class="press__standfirst">${issue.standfirst}</p>
 
       <div class="press__byline">
+        <!-- Publication/category designation (item 7) — reads the
+             EXISTING issue.type field (content/press.js: "written" for
+             HOT.PRESS, reserved "visual" for the future Residual Echo
+             record type). No new taxonomy invented. -->
+        <span class="press__category t-meta">${issue.type === 'visual' ? 'RESIDUAL ECHO' : 'HOT.PRESS'}</span>
         <span class="t-meta dim">ISSUE ${issue.issue}</span>
         <span class="t-meta dim">${issue.meta.edition}</span>
         ${issue.meta.words && issue.meta.words !== '—' ? `<span class="t-meta dim">WORDS — ${issue.meta.words}</span>` : ''}
@@ -200,18 +205,12 @@
             `;
           })()}
 
-          ${records.length ? `
-            <div class="press__records">
-              <span class="t-meta dim">REFERENCED RECORDS</span>
-              ${records.map(work => `
-                <a class="press__record" href="record.html?slug=${work.slug}"
-                   data-cursor="interactive" data-cursor-label="${categoryLabel(work)} — VIEW RECORD">
-                  <span class="press__record-title">${work.title}</span>
-                  <span class="press__record-meta t-meta dim">${work.metadata.accession || ''} — ${categoryLabel(work)}</span>
-                </a>
-              `).join('')}
-            </div>
-          ` : ''}
+          <!-- REFERENCED RECORDS (item 6): removed from visible
+               presentation — the in-article artworkCarousel is already
+               the reference mechanism. The underlying records data is
+               NOT deleted: it still feeds the ARCHIVE module's
+               exclusion set above, so this remains a one-line
+               presentation change, not a data change. -->
 
           ${issue.presentation3d && issue.presentation3d.status === 'upcoming' ? `
             <!-- RELATED ISSUE — future 3D presentation. Architecturally
@@ -229,7 +228,23 @@
         </aside>
       </div>
 
-      <a class="press__back" href="index.html" data-cursor="interactive">← Back to Index</a>
+      <div class="press__pagination">
+        <a class="press__back" href="index.html" data-cursor="interactive">← Back to Index</a>
+        ${(() => {
+          /* Editorial pagination (item 8) — reuses the EXISTING issues
+             array order (content/press.js) as the sequence; no second
+             ordering system. With one article today, next-article
+             renders as a quiet, genuinely disabled state rather than
+             a link to nowhere — the structure is ready the moment a
+             second issue is added, with no page changes required. */
+          const all = (window.HIX_PRESS && window.HIX_PRESS.issues) || [];
+          const i = all.findIndex(x => x.slug === issue.slug);
+          const next = i !== -1 && i < all.length - 1 ? all[i + 1] : null;
+          return next
+            ? `<a class="press__next" href="press.html?slug=${next.slug}" data-cursor="interactive">${next.title} — Next Article →</a>`
+            : `<span class="press__next is-disabled" aria-disabled="true">Next Article — Coming Soon</span>`;
+        })()}
+      </div>
     </article>
   `;
 })();

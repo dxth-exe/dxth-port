@@ -32,6 +32,28 @@
     <span class="t-meta dim">${DATA.meta.location}</span>
   `;
 
+  /* FEATURED HERO (item 5) — image, statement lines, and strap all read
+     from HIX_CONTENT.heroFeatured. Same markup/classes as before this
+     pass; only the source of truth moved from static HTML into data,
+     so a future featured record replaces this one object, not the
+     section. No visual change. */
+  const featured = DATA.heroFeatured;
+  if (featured) {
+    const img = document.getElementById('cover-field-img');
+    if (img && featured.image) {
+      img.src = featured.image.src;
+      img.alt = featured.image.alt || '';
+    }
+    const statement = document.getElementById('cover-hero-statement');
+    if (statement && featured.lines) {
+      statement.innerHTML = featured.lines.map(line =>
+        `<span class="studio-hero__line${line.gothic ? ' studio-hero__line--gothic t-gothic' : ''}">${line.text}</span>`
+      ).join('');
+    }
+    const strap = document.getElementById('cover-strap');
+    if (strap && featured.strap) strap.textContent = featured.strap;
+  }
+
   // Article preview — the SAME association Studio's hero uses
   // (HIX_PRESS.studioHeroIssue), rendered with the exact press-card
   // markup/classes Studio already established. This is an article

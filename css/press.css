@@ -45,15 +45,30 @@
   display: flex;
   gap: var(--space-5);
   flex-wrap: wrap;
-  margin-bottom: var(--space-7);
+  align-items: center;
+  margin-bottom: var(--space-5);
   padding-bottom: var(--space-6);
   border-bottom: 1px solid var(--border-hairline);
 }
+
+/* Publication/category designation (item 7) — restrained: a bordered
+   mono chip, same weight as other metadata, not a loud badge. */
+.press__category {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 2px 8px;
+}
+
+
 
 .press__body {
   display: grid;
   grid-template-columns: 1fr 320px;
   gap: var(--space-8);
+  scroll-margin-top: 84px;
 }
 @media (max-width: 900px) {
   .press__body { grid-template-columns: 1fr; }
@@ -299,9 +314,18 @@ body.has-native-cursor .press-carousel__item { cursor: pointer; }
 }
 .press-carousel__item:hover .press-carousel__item-title { color: var(--color-ink-primary); }
 
+/* Editorial pagination (item 8) — Back to Index / Next Article, same
+   grotesk-caps link language on both sides, opposite ends of the row. */
+.press__pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-8);
+}
 .press__back {
   display: inline-block;
-  margin-top: var(--space-8);
   font-family: var(--font-grotesk);
   font-size: var(--size-meta);
   letter-spacing: var(--tracking-wide);
@@ -311,3 +335,21 @@ body.has-native-cursor .press-carousel__item { cursor: pointer; }
 }
 body.has-native-cursor .press__back { cursor: pointer; }
 .press__back:hover { color: var(--color-ink-primary); }
+
+.press__next {
+  display: inline-block;
+  font-family: var(--font-grotesk);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  text-align: right;
+  cursor: none;
+}
+body.has-native-cursor .press__next { cursor: pointer; }
+.press__next:hover { color: var(--color-ink-primary); }
+.press__next.is-disabled {
+  color: var(--color-ink-muted);
+  cursor: default;
+}
+body.has-native-cursor .press__next.is-disabled { cursor: default; }

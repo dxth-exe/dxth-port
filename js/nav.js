@@ -53,9 +53,21 @@
         window.location.href = 'index.html';
       }
     },
-    /* Phase B: replace this with navigation to the DXTR full profile.
-       Until then: graceful indication, nothing faked. */
-    double() { showMarkNotice('DXTR DXTH — FULL PROFILE — PHASE B'); },
+    /* Double click/tap → the Artist/profile section (#dxtr-booking).
+       Same page: smooth-scroll directly. Elsewhere: navigate to the
+       homepage with the anchor, landing there on load — no new profile
+       page, never bookings.html. */
+    double() {
+      if (onHome) {
+        const target = document.getElementById('dxtr-booking');
+        if (target) {
+          target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+          history.replaceState(null, '', '#dxtr-booking');
+        }
+      } else {
+        window.location.href = 'index.html#dxtr-booking';
+      }
+    },
   };
   window.HIX_MARK_ACTIONS = HIX_MARK_ACTIONS;
 
@@ -117,7 +129,7 @@
     document.body.appendChild(primaryEl);
   }
   primaryEl.innerHTML = (DATA.primaryNav || []).map(item =>
-    `<a href="${item.href}" data-cursor="interactive">${item.label}</a>`
+    `<a href="${item.href}" data-cursor="interactive"${item.filter !== undefined ? ` data-filter="${item.filter}"` : ''}>${item.label}</a>`
   ).join('<span class="nav-primary__sep" aria-hidden="true">·</span>');
 
   /* ---- INDEX cluster + panel ----------------------------------------- */
@@ -149,7 +161,9 @@
   tickClock();
   setInterval(tickClock, 30000);
 
-  panelEl.innerHTML = DATA.nav.map(item => `<a href="${item.href}">${item.label}</a>`).join('');
+  panelEl.innerHTML = DATA.nav.map(item =>
+    `<a href="${item.href}"${item.filter !== undefined ? ` data-filter="${item.filter}"` : ''}>${item.label}</a>`
+  ).join('');
 
   const toggle = document.getElementById('nav-toggle');
   toggle.addEventListener('click', () => {
@@ -171,6 +185,17 @@
      Delegated: same-page anchors smooth-scroll; "#" placeholders are
      inert; everything else navigates normally (the browser lands on the
      anchor of the destination page, e.g. index.html#contact). */
+  /* ---- Canonical anchor routing (item 4; extended for archive       */
+  /*      filter-carrying links — HOT.INX / PRESS in the INDEX panel   */
+  /*      and top nav) --------------------------------------------- */
+  /* Delegated: same-page anchors smooth-scroll; "#" placeholders are
+     inert; links with data-filter apply the archive filter IN PLACE via
+     the existing single filtering entry point (window.HIX_ARCHIVE_APPLY,
+     js/archive.js) when already on the homepage — no reload, no second
+     filtering system. Everything else navigates normally (the browser
+     lands on the anchor of the destination page, and for filter-
+     carrying hrefs the ?filter= param in the URL lets archive.js pick
+     up the same state on a cold load from another page). */
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href]');
     if (!link) return;
@@ -178,6 +203,13 @@
     if (href === '#') { e.preventDefault(); return; }
     const url = new URL(link.href, window.location.href);
     const samePage = url.pathname === window.location.pathname;
+    const filterAttr = link.getAttribute('data-filter');
+
+    if (samePage && filterAttr !== null && window.HIX_ARCHIVE_APPLY) {
+      e.preventDefault();
+      window.HIX_ARCHIVE_APPLY(filterAttr || null, true);
+      return;
+    }
     if (samePage && url.hash) {
       const target = document.querySelector(url.hash);
       if (target) {

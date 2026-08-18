@@ -88,9 +88,9 @@ window.HIX_BOOKING = {
     status: "IN DEVELOPMENT",
     note: "Policy direction only — final cancellation and refund terms are not yet set and nothing here is presented as official HOT.INX policy.",
     cancellation: [
-      "48+ hours before an appointment — a partial refund may be possible.",
-      "24–48 hours — case-dependent, at the studio's discretion.",
-      "Under 24 hours — the deposit may be forfeited.",
+      "Once custom graphic or concept work has actually commenced on a project, the associated payment is non-refundable — including if the commission is later cancelled.",
+      "This does not apply to a consultation or an initial discussion alone; the trigger is real development having begun.",
+      "Earlier in the process, before development has started, cancellation remains case-dependent, at the studio's discretion.",
     ],
     rescheduling: [
       "Rescheduling is best requested 48+ hours ahead.",
