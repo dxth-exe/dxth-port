@@ -1,0 +1,23 @@
+{
+  "name": "dxth-port",
+  "version": "1.0.0",
+  "description": "HOT.INX — Design Prototype with Vercel Web Analytics",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dxth-exe/dxth-port.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dxth-exe/dxth-port/issues"
+  },
+  "homepage": "https://github.com/dxth-exe/dxth-port#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
