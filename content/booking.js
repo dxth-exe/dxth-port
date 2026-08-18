@@ -32,6 +32,22 @@ window.HIX_BOOKING = {
     },
   },
 
+  /* ---- Opening hours — SINGLE canonical source (identity pass, item 8/9).
+     Feeds: the homepage DXTR profile card (compact), the homepage
+     Contact section (full), and future booking-availability messaging.
+     Informational only — does not imply guaranteed appointment
+     availability; the review/acceptance requirement is unchanged. */
+  hours: {
+    studioLine: "Lagos / studio by appointment",
+    coordinates: "06.5244°N, 03.3792°E",
+    rows: [
+      { days: "Tue — Fri", time: "12:00 — 20:00" },
+      { days: "Sat", time: "11:00 — 18:00" },
+      { days: "Sun — Mon", time: "Closed / by arrangement" },
+    ],
+    compact: "STUDIO HOURS — TUE–FRI 12–20, SAT 11–18",
+  },
+
   /* ---- Request lifecycle -------------------------------------------- */
   states: {
     SUBMITTED: "Submitted",
@@ -95,7 +111,7 @@ window.HIX_BOOKING = {
     statement: "A dedicated group of artists trying to make the best art experiences we can.",
     strap: "Booking at HOT.INX is a request, not a checkout. You bring the idea; the artist reviews it, and the work begins from agreement.",
     howItWorks: [
-      { num: "01", title: "Request", text: "Choose an artist, describe the project, attach references. No account, no payment." },
+      { num: "01", title: "Request", text: "Describe the project, attach references. No account, no payment." },
       { num: "02", title: "Artist review", text: "The artist reads the request — accepts it, declines it, or asks for more information. Response target: within 24 hours." },
       { num: "03", title: "Agreement", text: "On acceptance the artist sets the price. A deposit inside 24–48 hours confirms the commission; then a time is proposed." },
     ],

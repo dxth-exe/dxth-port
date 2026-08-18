@@ -16,7 +16,7 @@ window.HIX_CONTENT = {
        homepage Contact section (item 4). */
     { label: "Work", href: "index.html#archive" },
     { label: "Studio", href: "studio.html" },
-    { label: "Booking", href: "bookings.html" },
+    { label: "Booking", href: "index.html#dxtr-booking" },
     { label: "Hot.Press", href: "press.html?slug=permanent-marks" },
     { label: "Contact", href: "index.html#contact" },
   ],
@@ -31,7 +31,7 @@ window.HIX_CONTENT = {
   primaryNav: [
     { label: "Work", href: "index.html#archive" },
     { label: "Studio", href: "studio.html" },
-    { label: "Bookings", href: "bookings.html" },
+    { label: "Bookings", href: "index.html#dxtr-booking" },
     { label: "Contact", href: "index.html#contact" },
   ],
 
@@ -41,20 +41,20 @@ window.HIX_CONTENT = {
   footerNav: [
     { label: "Work", href: "index.html#archive" },
     { label: "Studio", href: "studio.html" },
-    { label: "Booking", href: "bookings.html" },
+    { label: "Booking", href: "index.html#dxtr-booking" },
     { label: "Contact", href: "index.html#contact" },
   ],
 
   /* Canonical Contact section — lives ONCE, at the end of the Work/home
      page (item 4). Every CONTACT link on every page resolves here. */
   contact: {
-    label: "05 / CONTACT",
+    label: "04 / CONTACT",
     title: "Contact",
     email: "studio@hot-inx.example",
-    lines: [
-      "06.524°N, 03.379°E — LAGOS",
-      "BY APPOINTMENT — SEE BOOKINGS",
-    ],
+    /* Placeholder — inert until a real number is supplied. href stays
+       null so nothing links to a fabricated contact. */
+    whatsapp: { number: "+234 000 000 0000", href: null },
+    note: "BY APPOINTMENT — SEE BOOKINGS",
   },
 
   index: [
@@ -105,8 +105,8 @@ window.HIX_CONTENT = {
   },
 
   archive: {
-    label: "02 / ARCHIVE",
-    title: "Permanent Marks",
+    label: "03 / ARCHIVE",
+    title: "Studio",
     items: [
       {
         title: "Sable Line", discipline: "TATTOO", year: "2025", material: "Ink on skin",

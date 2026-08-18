@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/prototype.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/bookings.css">
+<link rel="stylesheet" href="css/home-studio.css">
 </head>
 <body>
 
@@ -29,7 +32,10 @@
        banner followed by a hard break. -->
   <section class="cover" id="cover-section" data-cursor-label="VIEW">
     <div class="cover__field" id="cover-field" aria-hidden="true">
-      <div class="cover__artwork-stack" id="cover-artwork-stack"></div>
+      <!-- The actual Studio hero image, reused as-is (not recreated).
+           Studio's own hero/page is untouched — this is a second <img>
+           reference to the same existing asset. -->
+      <img class="cover__field-img" src="assets/studio/studio-hero-threshold.jpg" alt="" />
       <div class="cover__field-holo" aria-hidden="true"></div>
       <div class="cover__field-light" aria-hidden="true"></div>
       <div class="cover__field-scrim" aria-hidden="true"></div>
@@ -37,19 +43,45 @@
 
     <div class="container cover__content">
       <div class="cover__meta-line" id="cover-meta-line"></div>
-      <h1 class="cover__masthead t-gothic">HOT.INX</h1>
-      <p class="cover__strap">Tattooing, leather &amp; craft objects, prints, and experimental work — an archive, catalogued as it's made.</p>
-      <div class="cover__artwork-tag" id="cover-artwork-tag"></div>
+      <h1 class="cover__hero-statement">
+        <span class="studio-hero__line">Into the</span>
+        <span class="studio-hero__line studio-hero__line--gothic t-gothic">Jet Black.</span>
+      </h1>
+      <p class="cover__strap">Ink as the architecture of permanence — tattoo, image, object and direction, catalogued as the work is made.</p>
 
-      <div class="index-list" id="index-list" role="navigation" aria-label="Studio disciplines"></div>
+      <!-- Hero action — PREVIEW HERE only. Booking now lives entirely in
+           the Artist section immediately below, which is the natural
+           place for it; the hero stays focused on identity + article. -->
+      <div class="cover__actions">
+        <button class="cover__cue" id="cover-preview-cue" type="button"
+                data-cursor="interactive" data-cursor-label="HOT.PRESS — PREVIEW"
+                aria-expanded="false" aria-controls="cover-press-card">
+          PREVIEW HERE <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
+
+    <!-- Article preview panel — same pattern as Studio's press card
+         verbatim (studio-press-card / glass-window__* classes, already
+         loaded via css/studio.css): the article, not the artist. -->
+    <aside class="cover-press-card" id="cover-press-card" aria-hidden="true"></aside>
   </section>
 
-  <!-- GLASS WINDOW — the one glass content surface: "in this issue" / HOT.PRESS preview -->
-  <div class="glass-window" id="glass-window" data-cursor="interactive"></div>
+  <!-- ARTIST / DXTR DXTH — the primary practice HOT.INX represents,
+       and the homepage booking entry point (curated profile; shared
+       booking flow mounts here on BOOK A SESSION). -->
+  <section class="home-studio container" id="dxtr-booking"></section>
 
-  <!-- ARCHIVE / GALLERY — an extension of the archive, not a portfolio grid.
-       Flat/sharp, with the metadata interaction, same visual language. -->
+  <!-- CANCELLATION / BOOKING POLICY — belongs to the booking process
+       directly above it. Existing wording (content/booking.js), shared
+       renderer with bookings.html (js/booking-policy.js) — one policy
+       text, rendered in two places. -->
+  <section class="bk-policy-section container" id="booking-policy" aria-label="Booking policy">
+    <div id="home-policy-mount"></div>
+  </section>
+
+  <!-- ARCHIVE / STUDIO — the public HOT.INX index; an extension of the
+       archive, not a portfolio grid. Flat/sharp, same visual language. -->
   <section class="archive container" id="archive">
     <div class="archive__head">
       <div>
@@ -61,10 +93,13 @@
     <div class="archive-grid" id="archive-grid"></div>
   </section>
 
-  <!-- CONTACT — the canonical contact destination for the whole site
-       (refinement pass 3, item 4). Lives once, at the end of the Work
-       page; every CONTACT link on every page resolves to this anchor.
-       Flat/archival, no glass, no new interaction. -->
+  <!-- NEWSLETTER — existing wording/logic (content/booking.js), shared
+       renderer with bookings.html (js/newsletter.js). -->
+  <section class="bk-news container" id="home-newsletter" aria-label="Newsletter"></section>
+
+  <!-- CONTACT — the canonical contact destination for the whole site.
+       Lives once, at the end of the homepage; every CONTACT link on
+       every page resolves to this anchor. Flat/archival, no glass. -->
   <section class="contact container" id="contact"></section>
 
 </main>
@@ -78,14 +113,31 @@
 <script src="content/schema.js"></script>
 <script src="content/artists.js"></script>
 <script src="content/archive.js"></script>
+<!-- Entity + booking config — read here for the DXTR Studio section and
+     canonical opening hours; no data duplicated, no second artist model -->
+<script src="content/entities.js"></script>
+<script src="content/booking.js"></script>
+<script src="content/press.js"></script>
 <script src="js/threshold.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/cover.js"></script>
 <script src="js/instrument.js"></script>
-<script src="js/glass.js"></script>
+<script src="js/booking-state.js"></script>
+<script src="js/booking-flow.js"></script>
+<script src="js/booking-policy.js"></script>
+<script src="js/newsletter.js"></script>
+<script src="js/home-studio.js"></script>
 <script src="js/archive.js"></script>
 <script src="js/contact.js"></script>
 <script src="js/footer.js"></script>
+<script>
+  // Mount the shared policy + newsletter renderers in their homepage
+  // slots — same functions bookings.html uses, same wording, no second
+  // implementation. Deliberately inline: two one-line calls, not
+  // worth a dedicated file.
+  if (window.mountBookingPolicy) window.mountBookingPolicy(document.getElementById('home-policy-mount'));
+  if (window.mountNewsletter) window.mountNewsletter(document.getElementById('home-newsletter'));
+</script>
 <script src="js/cursor.js"></script>
 </body>
 </html>

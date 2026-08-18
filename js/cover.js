@@ -1,22 +1,29 @@
 /* ==========================================================================
-   HOT.INX — COVER (homepage index)
-   Flat gothic masthead + coordinates, large artwork with a restrained
-   cursor-tracked light, numbered index entries. Rendered from mock data.
+   HOT.INX — COVER (homepage hero)
+   --------------------------------------------------------------------------
+   Image-led hero: the actual Studio hero image (not recreated), the
+   "Into the / Jet Black." statement, and two DISTINCT, unrelated actions:
 
-   The artwork area is a stack of flat, sharp photographs (archive-layer
-   content — no blur, no glass) that crossfades to match whichever index
-   row is hovered/focused, so the index reads as a table of contents
-   rather than a static banner. The cursor-tracked light + holo sheen
-   keep running on top of whichever image is currently showing.
+     PREVIEW HERE   → opens the article preview panel (HOT.PRESS —
+                       Permanent Marks), reusing Studio's exact
+                       press-card pattern (same content model:
+                       HIX_PRESS.studioHeroIssue; same classes:
+                       studio-press-card / glass-window__*, already
+                       loaded via css/studio.css).
+     BOOK A SESSION  → plain anchor to #dxtr-booking. No JS needed; the
+                       existing canonical-anchor handler in nav.js
+                       already smooth-scrolls same-page hash links.
+
+   Categories/index-list are NOT part of the hero — the archive keeps
+   its own filter row (js/archive.js), unchanged. This file no longer
+   renders or wires category rows at all.
    ========================================================================== */
 
 (function () {
   const DATA = window.HIX_CONTENT;
-
   const metaLine = document.getElementById('cover-meta-line');
-  const artworkStack = document.getElementById('cover-artwork-stack');
-  const artworkTag = document.getElementById('cover-artwork-tag');
-  const indexList = document.getElementById('index-list');
+  const pressCard = document.getElementById('cover-press-card');
+  const cue = document.getElementById('cover-preview-cue');
   if (!metaLine || !DATA) return;
 
   metaLine.innerHTML = `
@@ -25,82 +32,52 @@
     <span class="t-meta dim">${DATA.meta.location}</span>
   `;
 
-  // Layered <img> stack, one per discipline, crossfaded via opacity class.
-  artworkStack.innerHTML = DATA.index.map((row, i) => `
-    <img class="cover__artwork-img${i === 0 ? ' is-active' : ''}" data-id="${row.id}" src="${row.artwork}" alt="${row.tag}" />
-  `).join('');
-  const artworkImgs = Array.from(artworkStack.querySelectorAll('.cover__artwork-img'));
+  // Article preview — the SAME association Studio's hero uses
+  // (HIX_PRESS.studioHeroIssue), rendered with the exact press-card
+  // markup/classes Studio already established. This is an article
+  // preview, not an artist/booking surface.
+  const heroIssue = (window.HIX_PRESS && window.getIssueBySlug)
+    ? window.getIssueBySlug(window.HIX_PRESS.studioHeroIssue)
+    : null;
 
-  function setTag(text) {
-    artworkTag.innerHTML = `<span class="t-meta">${text}</span>`;
-  }
-  setTag(DATA.heroArtwork.tag);
+  if (heroIssue && pressCard && cue) {
+    pressCard.classList.add('studio-press-card');
+    pressCard.innerHTML = `
+      <div class="glass-window__head">
+        <span class="t-meta dim">${heroIssue.kicker}</span>
+        <span class="t-meta dim">${heroIssue.meta.edition}</span>
+      </div>
+      <h3 class="glass-window__title t-gothic">${heroIssue.title}</h3>
+      <p class="glass-window__body">${heroIssue.standfirst}</p>
+      <a class="glass-window__cta" href="press.html?slug=${heroIssue.slug}"
+         data-cursor="interactive" data-cursor-label="HOT.PRESS — OPEN">
+        Open Full Page <span aria-hidden="true">→</span>
+      </a>
+      ${heroIssue.presentation3d && heroIssue.presentation3d.status === 'upcoming' ? `
+        <span class="studio-press-card__future t-meta dim" aria-disabled="true">
+          VIEW IN 3D ISSUE — IN DEVELOPMENT
+        </span>
+      ` : ''}
+    `;
 
-  function activate(id) {
-    const row = DATA.index.find(r => r.id === id);
-    if (!row) return;
-    artworkImgs.forEach(img => img.classList.toggle('is-active', img.dataset.id === id));
-    setTag(row.tag);
-  }
-
-  indexList.innerHTML = DATA.index.map(row => `
-    <a class="index-row" href="index.html?filter=${row.id}#archive" data-cursor="interactive" data-id="${row.id}">
-      <span class="index-row__sheen" aria-hidden="true"></span>
-      <span class="index-row__num t-meta">${row.num}</span>
-      <span class="index-row__title">${row.title}</span>
-      <span class="index-row__meta t-meta dim">${row.meta}</span>
-    </a>
-  `).join('');
-
-  // Category → filtered archive (pass 4, item 2): rows carry a real
-  // ?filter route for cold arrivals, but on this page they apply the
-  // filter in place through the archive's single entry point and glide
-  // to the section — one archive, no reload, no per-category pages.
-  indexList.addEventListener('click', (e) => {
-    const row = e.target.closest('.index-row');
-    if (!row || !window.HIX_ARCHIVE_APPLY) return;
-    e.preventDefault();
-    window.HIX_ARCHIVE_APPLY(row.getAttribute('data-id'), true);
-  });
-
-  const rows = Array.from(indexList.querySelectorAll('.index-row'));
-  rows.forEach(row => {
-    const id = row.getAttribute('data-id');
-    row.addEventListener('mouseenter', () => activate(id));
-    row.addEventListener('focus', () => activate(id));
-
-    // Holo sheen tracks the real cursor position within the row — the
-    // interaction-only holographic accent per the design language doc.
-    // Intensity is fully driven by --holo-opacity-active in tokens.css.
-    row.addEventListener('mousemove', (e) => {
-      const rect = row.getBoundingClientRect();
-      const sx = ((e.clientX - rect.left) / rect.width) * 100;
-      const sy = ((e.clientY - rect.top) / rect.height) * 100;
-      row.style.setProperty('--sheen-x', `${sx}%`);
-      row.style.setProperty('--sheen-y', `${sy}%`);
+    function setOpen(open) {
+      pressCard.classList.toggle('is-open', open);
+      pressCard.setAttribute('aria-hidden', String(!open));
+      cue.setAttribute('aria-expanded', String(open));
+    }
+    cue.addEventListener('click', () => setOpen(!pressCard.classList.contains('is-open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', (e) => {
+      if (!pressCard.classList.contains('is-open')) return;
+      if (!pressCard.contains(e.target) && !cue.contains(e.target)) setOpen(false);
     });
-  });
-
-  // Touch: tapping a row previews it (activates artwork) without requiring
-  // a second tap to navigate — mirrors hover behaviour on desktop.
-  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-  if (isTouch) {
-    rows.forEach(row => {
-      row.addEventListener('touchstart', (e) => {
-        const already = row.classList.contains('is-touched');
-        if (!already) {
-          e.preventDefault();
-          rows.forEach(r => r.classList.remove('is-touched'));
-          row.classList.add('is-touched');
-          activate(row.getAttribute('data-id'));
-        }
-      }, { passive: false });
-    });
+  } else if (cue) {
+    cue.style.display = 'none';
   }
 
-  // Cursor-tracked light + holo tint on the hero/index field — real
-  // motion, sits above whichever image is currently active, and spans
-  // the whole field (hero text through the index), not a bounded box.
+  // Cursor-tracked light + holo tint on the hero field — unchanged
+  // interaction, now sitting over one static image instead of a
+  // crossfading stack (no categories to crossfade between anymore).
   const fieldEl = document.getElementById('cover-section');
   fieldEl.addEventListener('mousemove', (e) => {
     const rect = fieldEl.getBoundingClientRect();

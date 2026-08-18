@@ -113,14 +113,14 @@ body.has-native-cursor .nav-mark__link { cursor: pointer; }
   visibility: hidden;
   transition: opacity var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
 }
-.nav-cluster__coord {
+.nav-cluster__clock {
   font-family: var(--font-mono);
   font-size: var(--size-meta-sm);
   letter-spacing: var(--tracking-archival);
   color: var(--color-ink-muted);
   display: none;
 }
-@media (min-width: 780px) { .nav-cluster__coord { display: inline; } }
+@media (min-width: 780px) { .nav-cluster__clock { display: inline; } }
 
 .nav-cluster__toggle {
   font-family: var(--font-grotesk);
@@ -195,22 +195,26 @@ body.has-native-cursor .nav-mark__link { cursor: pointer; }
    this is the "one continuous visual field" the archive emerges from,
    not a bounded hero box followed by a hard break. Still flat, sharp,
    archive-layer photography underneath the scrim/gradient treatment. */
+.cover {
+  min-height: clamp(480px, 78vh, 800px);
+  display: flex;
+  align-items: flex-end;
+}
 .cover__field {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
-.cover__artwork-stack { position: absolute; inset: 0; }
-.cover__artwork-img {
+/* The actual Studio hero image, reused directly (not recreated) — a
+   single static field now that categories no longer crossfade here. */
+.cover__field-img {
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover;
   filter: grayscale(25%) contrast(1.08);
   transform: scale(1.02);
-  opacity: 0;
-  transition: opacity var(--dur-slow) var(--ease-mechanical), transform var(--dur-slow) var(--ease-standard);
+  transition: transform var(--dur-slow) var(--ease-standard);
 }
-.cover__artwork-img.is-active { opacity: 1; }
-.cover:hover .cover__artwork-img.is-active { transform: scale(1.04); }
+.cover:hover .cover__field-img { transform: scale(1.035); }
 
 /* Hero instrument (pass 4) — one restrained animated survey system.
    Sits under the scrim so it dims naturally toward the index rows.
@@ -265,6 +269,14 @@ body.has-native-cursor .nav-mark__link { cursor: pointer; }
   position: relative;
   z-index: 3;
   padding: calc(var(--space-8) + 2rem) 0 var(--space-6);
+  /* Left-align fix: .cover became a flex row (for bottom-alignment) in
+     an earlier pass. .container's `margin: 0 auto` is interpreted as a
+     flex auto-margin in that context, which CENTERS the item instead of
+     just capping its width — the actual cause of the reported centered
+     title. Pinning the left margin restores true left alignment while
+     margin-right: auto still respects the container's max-width. */
+  margin-left: 0;
+  margin-right: auto;
 }
 
 /* GLOBAL PRIMARY NAVIGATION (refinement pass 3, item 1) — one
@@ -351,9 +363,37 @@ body.has-native-cursor .nav-primary a { cursor: pointer; }
   text-shadow: 0 1px 2px rgba(0,0,0,0.85), 0 1px 8px rgba(0,0,0,0.45);
 }
 
-.cover__masthead {
-  font-size: var(--size-display-xl);
-  margin: 0 0 var(--space-3);
+/* Hero statement — reuses studio.css's .studio-hero__line /
+   .studio-hero__line--gothic typography verbatim (same grotesk+gothic
+   two-role system as the Studio hero) at a scaled-down size. Studio's
+   own hero/CSS is untouched by this override. */
+.cover__hero-statement {
+  margin: 0 0 var(--space-4);
+  text-shadow: 0 2px 24px rgba(0,0,0,0.85), 0 1px 8px rgba(0,0,0,0.45);
+}
+.cover .studio-hero__line { font-size: clamp(2rem, 5.6vw, 4.6rem); }
+.cover .studio-hero__line--gothic { font-size: clamp(2.3rem, 6.4vw, 5.2rem); }
+
+/* Single hero action now (BOOK A SESSION removed — booking lives in
+   the Artist section below). Left-aligned, no space-between needed. */
+.cover__actions {
+  display: flex;
+  margin-top: var(--space-2);
+}
+
+/* Article preview panel — positions/animates like Studio's press card
+   (that CSS is reused verbatim via the .studio-press-card class added
+   in cover.js). Anchored to the open upper-right of THIS hero instead
+   of the bottom: the homepage hero's text block is bottom-anchored and
+   compact, so a bottom-right card would collide with the statement. */
+#cover-press-card.studio-press-card {
+  top: calc(var(--space-8) + 2.5rem);
+  bottom: auto;
+  right: var(--gutter);
+}
+
+@media (max-width: 760px) {
+  .cover__actions { flex-direction: column; align-items: stretch; }
 }
 
 .cover__strap {
@@ -363,8 +403,6 @@ body.has-native-cursor .nav-primary a { cursor: pointer; }
   color: var(--color-ink-secondary);
   margin-bottom: var(--space-6);
 }
-
-.cover__artwork-tag { margin-bottom: var(--space-7); }
 
 /* Index list — flat, archival, sharp */
 .index-list { border-top: 1px solid var(--border-hairline); }
@@ -764,8 +802,11 @@ body.has-native-cursor .piece { cursor: pointer; }
 }
 
 /* ------------------------------------------------------------------ */
-/* CONTACT — canonical, homepage only. Flat/archival section grammar    */
-/* shared with the archive head. No glass, no new interaction.          */
+/* CONTACT — canonical, homepage only. Two columns per approved         */
+/* direction: STUDIO + HOURS (left), CONTACT / INQUIRIES (right).       */
+/* References used for composition principles only — restraint, thin    */
+/* rule, negative space, small mono metadata — not literal typography.  */
+/* Kept at the site's existing heading scale; no monumental display.    */
 /* ------------------------------------------------------------------ */
 
 .contact {
@@ -773,35 +814,79 @@ body.has-native-cursor .piece { cursor: pointer; }
 }
 .contact__head {
   display: flex; justify-content: space-between; align-items: baseline;
+  gap: var(--space-4); flex-wrap: wrap;
   margin-bottom: var(--space-6);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--border-hairline);
 }
 .contact__title { font-size: 1.9rem; margin-top: var(--space-2); }
-.contact__body {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-6);
+
+.contact__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: var(--space-6) var(--space-8);
 }
+@media (max-width: 640px) {
+  .contact__cols { grid-template-columns: 1fr; }
+}
+
+.contact__col { display: flex; flex-direction: column; gap: var(--space-2); }
+.contact__col-label {
+  font-family: var(--font-grotesk);
+  font-weight: 600;
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  margin-bottom: var(--space-1);
+}
+.contact__col-label--spaced { margin-top: var(--space-3); }
+
+.contact__line {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  color: var(--color-ink-secondary);
+  line-height: 1.6;
+}
+.contact__line--mono {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-secondary);
+}
+.contact__line--mono a {
+  color: var(--color-ink-secondary);
+  border-bottom: 1px solid var(--border-hairline);
+  cursor: none;
+}
+body.has-native-cursor .contact__line--mono a { cursor: pointer; }
+.contact__line--mono a:hover { color: var(--color-ink-primary); border-color: var(--border-strong); }
+
+/* Email — the section's one modest emphasis point: existing heading
+   scale, underlined, holo on hover only. Not a monumental display. */
 .contact__email {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-grotesk);
   font-size: var(--size-heading);
   font-weight: 500;
   color: var(--color-ink-primary);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-2);
   cursor: none;
 }
 body.has-native-cursor .contact__email { cursor: pointer; }
-.contact__lines {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  text-align: right;
+.contact__email::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--holo-a), var(--holo-b), var(--holo-c));
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-standard);
 }
-@media (max-width: 640px) {
-  .contact__lines { text-align: left; }
-}
+.contact__email:hover::after { opacity: var(--holo-opacity-active); }
+.contact__email:hover { border-color: var(--border-strong); }
 
 /* ------------------------------------------------------------------ */
 /* FOOTER — minimal, flat/archival. Sits after the archive, closes     */

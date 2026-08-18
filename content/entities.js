@@ -58,16 +58,19 @@ window.HIX_ENTITIES = [
   {
     id: "dxtr",
     num: "01",
-    name: "DXTR",
+    /* Formal artist/profile identity — DXTR DXTH. (The persistent
+       nav/home control is labelled DR DXTH; that label lives in
+       js/nav.js and must never replace this profile name.) */
+    name: "DXTR DXTH",
     kind: "founder",
-    role: "Founder / Artist / Direction",
+    role: "Designer / Director / Tattoo Artist",
     disciplines: ["Tattoo", "Objects", "Print", "Experimental", "Direction"],
     location: "Lagos, NG",
     activeSince: 2025,
     affiliation: "HOT.INX",
     status: "Active",
     artistId: "founder",
-    practice: "Founder and creative direction of HOT.INX. Permanent marks, crafted objects and printed relics, catalogued as one archive — grounded in symbolism, systems, and the pursuit of timeless form.",
+    practice: "Creating with ink as an architect of permanence — developing tattoo, image, object and visual language through a practice built around mark, material and memory.",
     image: { src: "assets/studio/entity-dxtr.jpg", alt: "Placeholder sigil study — DXTR registry entry" },
     booking: {
       consultation: {

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   HOT.INX — HOME / DXTR CURATED PROFILE + BOOKING ENTRY
+   Curated card (portrait, identity, practice, quiet hours) + two real
+   actions. The revealed mount below uses the SHARED booking flow's own
+   styles (css/bookings.css) — only the section wrapper, curated card,
+   and mount slot are styled here. Every value from tokens.css.
+   ========================================================================== */
+
+.home-studio {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border-hairline);
+  scroll-margin-top: 84px;
+}
+
+.home-studio__head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-6);
+}
+
+.home-studio__grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.home-studio__portrait img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--border-hairline);
+  filter: grayscale(10%) contrast(1.05);
+}
+
+.home-studio__main { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.home-studio__name { font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin: 0; }
+.home-studio__role { display: block; margin-bottom: var(--space-2); }
+
+.home-studio__practice {
+  max-width: 56ch;
+  font-family: var(--font-body);
+  color: var(--color-ink-secondary);
+  line-height: 1.7;
+  font-size: var(--size-body);
+  margin-bottom: var(--space-2);
+}
+
+.home-studio__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.home-studio__meta span {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-secondary);
+  border: 1px solid var(--border-hairline);
+  padding: 2px 8px;
+}
+
+/* Opening hours — quiet, mono metadata scale. Single canonical source:
+   content/booking.js HIX_BOOKING.hours (also feeds Contact). */
+.home-studio__hours { display: block; margin-bottom: var(--space-4); }
+
+/* Availability — OPEN/CLOSED status only, no numbers. Data-driven from
+   entity.booking.*.available (content/entities.js) via a small dot +
+   mono label; restrained, not a CTA. */
+.home-studio__availability {
+  display: flex; flex-wrap: wrap; gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: var(--space-4);
+}
+.home-studio__status {
+  position: relative;
+  padding-left: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--size-meta-sm);
+  letter-spacing: var(--tracking-archival);
+  color: var(--color-ink-secondary);
+}
+.home-studio__status::before {
+  content: "";
+  position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--color-ink-muted);
+}
+.home-studio__status.is-open { color: var(--color-ink-primary); }
+.home-studio__status.is-open::before { background: rgba(112, 190, 132, 0.9); }
+.home-studio__status.is-closed::before { background: rgba(190, 112, 112, 0.7); }
+
+.home-studio__actions { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.home-studio__btn {
+  display: inline-block;
+  font-family: var(--font-grotesk);
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  padding: var(--space-3) var(--space-5);
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .home-studio__btn { cursor: pointer; }
+.home-studio__btn:hover { background: var(--color-ink-primary); color: var(--color-void); }
+.home-studio__btn--primary { background: var(--color-ink-primary); color: var(--color-void); }
+.home-studio__btn--primary:hover { background: transparent; color: var(--color-ink-primary); }
+
+/* Booking mount — empty/collapsed until BOOK A SESSION reveals the
+   shared flow; a thin top rule marks the reveal once it happens. */
+.home-studio__mount { display: block; }
+.home-studio__mount.is-open {
+  margin-top: var(--space-7);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* Cancellation / booking policy — a standalone homepage section
+   (correction pass), deliberately quieter than the Artist section
+   above it: no numbered head, no competing hierarchy. Reuses the
+   .bk-policy component styles from css/bookings.css verbatim; this
+   rule only sets the section's own spacing. */
+.bk-policy-section {
+  padding: var(--space-6) 0 var(--space-8);
+}
+
+@media (max-width: 760px) {
+  .home-studio__grid { grid-template-columns: 1fr; }
+  .home-studio__portrait { max-width: 240px; }
+}

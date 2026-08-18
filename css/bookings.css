@@ -67,23 +67,19 @@
 .bk-artist.is-unavailable { opacity: 0.45; }
 body.has-native-cursor .bk-artist.is-unavailable { cursor: default; }
 .bk-artist__slots { margin-top: 2px; }
-.bk-artist__sameday {
-  position: absolute;
-  top: var(--space-6); left: var(--space-3); right: var(--space-3);
-  display: flex; flex-direction: column; gap: 4px;
-  padding: var(--space-2) var(--space-3);
-  background: rgba(6, 6, 7, 0.72);
-  border: 1px solid var(--border-strong);
+/* SAME-DAY — small inline badge on the entity's name line (never over
+   the portrait, never a large pill). Same ◎ signal language, reduced. */
+.entity-card__name-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--space-2);
 }
-.bk-artist__sameday-cta {
-  color: var(--color-ink-primary);
+.bk-sameday-mini {
+  font-size: var(--size-meta-sm);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
   border-bottom: 1px solid var(--border-hairline);
-  align-self: flex-start;
   padding-bottom: 1px;
 }
-.bk-artist__sameday-cta:hover { border-color: var(--border-strong); }
-/* selected-state tag sits above the same-day chip when both present */
-.bk-artist.is-selected .entity-card__selected-tag { top: var(--space-3); left: auto; right: var(--space-3); }
 
 /* option panels (request type / location) — flat, selectable */
 .bk-options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
@@ -181,6 +177,7 @@ body.has-native-cursor .bk-option[disabled] { cursor: default; }
 body.has-native-cursor .bk-radio, body.has-native-cursor .bk-check { cursor: pointer; }
 .bk-radio input, .bk-check input { accent-color: var(--color-ink-primary); }
 .bk-checks { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-4); }
+.bk-sameday-check { margin-top: var(--space-4); }
 .bk-radio em { font-style: normal; }
 
 /* upload — adapter-backed staging area */
@@ -325,3 +322,209 @@ body.has-native-cursor .bk-work__item { cursor: pointer; }
 }
 body.has-native-cursor .bk-final__cta { cursor: pointer; }
 .bk-final__cta:hover { background: var(--color-ink-primary); color: var(--color-void); }
+
+/* ---------------- Expanded entity preview + deck ---------------- */
+/* Selecting an entity expands it inside the SAME entity block: the
+   preview takes the left, the remaining entities collapse into a
+   compact vertical deck on the right. Flat archival panels; entrance
+   is a calm fade/offset, none under reduced motion. */
+
+.bk-entity-expanded {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 240px);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.bk-preview {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: var(--space-5);
+  background: var(--color-recessed);
+  border: 1px solid var(--border-hairline);
+  padding: var(--space-5);
+  animation: bk-preview-in var(--dur-base) var(--ease-entrance);
+}
+@keyframes bk-preview-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-preview { animation: none; }
+}
+
+.bk-preview__portrait { display: flex; flex-direction: column; gap: var(--space-2); }
+.bk-preview__portrait img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  border: 1px solid var(--border-hairline);
+  filter: grayscale(10%) contrast(1.05);
+}
+
+.bk-preview__main { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.bk-preview__name-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.bk-preview__name {
+  font-family: var(--font-grotesk);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-primary);
+}
+.bk-preview__desc { color: var(--color-ink-secondary); font-size: var(--size-body); line-height: 1.65; max-width: 52ch; }
+.bk-preview__avail { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); }
+.bk-preview__sameday {
+  align-self: flex-start;
+  color: var(--color-ink-primary);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 1px;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .bk-preview__sameday { cursor: pointer; }
+.bk-preview__sameday:hover { border-color: var(--border-strong); }
+
+.bk-preview__works-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-3); }
+.bk-works {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(96px, 18%, 140px);
+  gap: var(--space-3);
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding-bottom: var(--space-2);
+}
+.bk-works::-webkit-scrollbar { display: none; }
+.bk-works__item { display: flex; flex-direction: column; gap: 4px; scroll-snap-align: start; cursor: none; }
+body.has-native-cursor .bk-works__item { cursor: pointer; }
+.bk-works__item img {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  border: 1px solid var(--border-hairline);
+  filter: grayscale(10%) contrast(1.05) brightness(0.85);
+  transition: filter var(--dur-base) var(--ease-standard);
+}
+.bk-works__item:hover img { filter: grayscale(0%) contrast(1.08) brightness(1); }
+
+.bk-preview__cycle { display: flex; justify-content: space-between; }
+.bk-preview__cycle button {
+  color: var(--color-ink-secondary);
+  transition: color var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .bk-preview__cycle button { cursor: pointer; }
+.bk-preview__cycle button:hover { color: var(--color-ink-primary); }
+
+.bk-preview__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+.bk-notice {
+  opacity: 0; transform: translateY(-2px);
+  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
+}
+.bk-notice.is-shown { opacity: 1; transform: translateY(0); }
+
+/* deck — the collapsed remainder, inside the same block */
+.bk-deck {
+  display: flex; flex-direction: column; gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+.bk-deck__head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  background: var(--color-void);
+  padding: var(--space-3);
+}
+.bk-deck__all { cursor: none; }
+body.has-native-cursor .bk-deck__all { cursor: pointer; }
+.bk-deck__all:hover { color: var(--color-ink-secondary); }
+.bk-deck__item {
+  display: flex; align-items: center; gap: var(--space-3);
+  background: var(--color-void);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease-standard);
+  cursor: none;
+}
+body.has-native-cursor .bk-deck__item { cursor: pointer; }
+.bk-deck__item:hover { background: var(--color-recessed); }
+.bk-deck__item.is-unavailable { opacity: 0.5; }
+.bk-deck__item img {
+  width: 34px; height: 44px; object-fit: cover;
+  border: 1px solid var(--border-hairline);
+  filter: grayscale(20%) brightness(0.85);
+}
+.bk-deck__id { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.bk-deck__name {
+  font-family: var(--font-grotesk); font-weight: 500;
+  font-size: var(--size-meta);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bk-deck__item:hover .bk-deck__name { color: var(--color-ink-primary); }
+
+@media (max-width: 900px) {
+  .bk-entity-expanded { grid-template-columns: 1fr; }
+  .bk-preview { grid-template-columns: 1fr; }
+  .bk-preview__portrait { max-width: 240px; }
+  /* deck becomes a compact horizontal selector on small screens */
+  .bk-deck { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .bk-deck::-webkit-scrollbar { display: none; }
+  .bk-deck__head { flex-direction: column; gap: var(--space-2); justify-content: center; }
+  .bk-deck__item { flex: 0 0 auto; }
+}
+
+/* ---------------- Pathway signal — one instrument, two frequencies -------- */
+/* CONSULTATION = yellow, COMMISSION = orange. Applied sparingly: step
+   ticks, focused-field edges, chosen-option baseline. Never a full
+   recolor. Accents are local to the flow, defined here, not in tokens. */
+
+.bk-flow[data-pathway="consultation"] { --bk-accent: 226, 200, 96; }
+.bk-flow[data-pathway="commission"]   { --bk-accent: 222, 138, 64; }
+
+.bk-flow[data-pathway="consultation"] .bk-step__head,
+.bk-flow[data-pathway="commission"] .bk-step__head { position: relative; }
+.bk-flow[data-pathway="consultation"] .bk-step__head::after,
+.bk-flow[data-pathway="commission"] .bk-step__head::after {
+  content: "";
+  position: absolute; left: 0; bottom: -1px;
+  width: 28px; height: 1px;
+  background: rgba(var(--bk-accent), 0.85);
+}
+.bk-flow[data-pathway] .bk-option.is-selected::after {
+  background: linear-gradient(90deg, rgba(var(--bk-accent), 0.9), rgba(var(--bk-accent), 0.2));
+  opacity: 1;
+}
+.bk-flow[data-pathway="consultation"] input:focus,
+.bk-flow[data-pathway="consultation"] textarea:focus,
+.bk-flow[data-pathway="commission"] input:focus,
+.bk-flow[data-pathway="commission"] textarea:focus {
+  border-color: rgba(var(--bk-accent), 0.66);
+  box-shadow: 0 0 0 1px rgba(var(--bk-accent), 0.22), 0 0 18px rgba(var(--bk-accent), 0.07);
+}
+.bk-flow[data-pathway] .bk-upload:focus-within,
+.bk-flow[data-pathway] .bk-upload:hover {
+  border-color: rgba(var(--bk-accent), 0.5);
+}
+
+/* ---------------- Active-form contrast ---------------- */
+/* While the user is inside a field, surrounding sections quiet down and
+   non-focused steps recede slightly. Opacity only — no motion language. */
+
+.bk-opening, .bk-how, .bk-work, .bk-trust, .bk-news, .bk-final, .bk-session {
+  transition: opacity var(--dur-slow) var(--ease-standard);
+}
+body.bk-form-active .bk-opening,
+body.bk-form-active .bk-how,
+body.bk-form-active .bk-work,
+body.bk-form-active .bk-trust,
+body.bk-form-active .bk-news,
+body.bk-form-active .bk-final,
+body.bk-form-active .bk-session { opacity: 0.55; }
+
+.bk-step { transition: opacity var(--dur-slow) var(--ease-standard); }
+body.bk-form-active .bk-flow .bk-step:not(:focus-within) { opacity: 0.72; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-opening, .bk-how, .bk-work, .bk-trust, .bk-news, .bk-final, .bk-session, .bk-step { transition: none; }
+}
+
+/* Single-primary presentation (identity pass): with one bookable
+   entity there is no deck — the preview takes the full block width. */
+.bk-entity-expanded--single { grid-template-columns: 1fr; }

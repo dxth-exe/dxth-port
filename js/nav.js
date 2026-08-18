@@ -5,8 +5,11 @@
      HOT.INX (mark, persistent)                    INDEX (persistent)
                 WORK · STUDIO · BOOKINGS · CONTACT (primary, calm)
 
-   — MARK: single click/tap → Work/home. Double click/tap → future DXTR
-     full profile (Phase B). Until Phase B exists, the double gesture
+   — MARK: the persistent identity/home control, labelled DR DXTH
+     (interface label ONLY — the artist's formal profile identity is
+     DXTR DXTH and lives in content/entities.js; never swap the two).
+     Single click/tap → HOT.INX Work/home. Double click/tap → future
+     DXTR DXTH full profile (Phase B). Until Phase B exists, the double gesture
      gracefully indicates the destination ("DXTR PROFILE — PHASE B")
      instead of faking a page. Phase B swaps ONE function
      (HIX_MARK_ACTIONS.double) for the real navigation.
@@ -52,18 +55,18 @@
     },
     /* Phase B: replace this with navigation to the DXTR full profile.
        Until then: graceful indication, nothing faked. */
-    double() { showMarkNotice('DXTR PROFILE — PHASE B'); },
+    double() { showMarkNotice('DXTR DXTH — FULL PROFILE — PHASE B'); },
   };
   window.HIX_MARK_ACTIONS = HIX_MARK_ACTIONS;
 
   markEl.innerHTML = `
-    <a class="nav-mark__link" href="index.html" data-cursor="interactive" aria-label="HOT.INX — home">
+    <a class="nav-mark__link" href="index.html" data-cursor="interactive" aria-label="DR DXTH — HOT.INX home">
       <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
         <circle cx="8" cy="8" r="5" fill="none" stroke="var(--color-ink-primary)" stroke-width="1"/>
         <line x1="8" y1="0" x2="8" y2="2.5" stroke="var(--color-ink-primary)" stroke-width="1"/>
         <line x1="8" y1="13.5" x2="8" y2="16" stroke="var(--color-ink-primary)" stroke-width="1"/>
       </svg>
-      <span>HOT<em>.</em>INX</span>
+      <span>DR&nbsp;DXTH</span>
     </a>
   `;
 
@@ -120,11 +123,31 @@
   /* ---- INDEX cluster + panel ----------------------------------------- */
 
   clusterEl.innerHTML = `
-    <span class="nav-cluster__coord">${DATA.meta.coordinates}</span>
+    <span class="nav-cluster__clock" id="nav-clock"></span>
     <button class="nav-cluster__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel">
       <span class="dot"></span> Index
     </button>
   `;
+
+  /* Full-screen desktop INDEX: current local time replaces coordinates
+     (item 9). Restrained mono format, e.g. "12:08 WAT" — the timezone
+     abbreviation comes from the browser's own Intl data, never
+     hardcoded, so it's correct for whoever is actually looking at it.
+     Same responsive rule as the coordinate span it replaces (desktop
+     only); updates every 30s, not a ticking clock. */
+  const clockEl = document.getElementById('nav-clock');
+  function formatClock(date) {
+    const time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    let tz = '';
+    try {
+      tz = new Intl.DateTimeFormat([], { timeZoneName: 'short' }).formatToParts(date)
+        .find(p => p.type === 'timeZoneName')?.value || '';
+    } catch { /* Intl not available — time alone is still useful */ }
+    return tz ? `${time} ${tz}` : time;
+  }
+  function tickClock() { if (clockEl) clockEl.textContent = formatClock(new Date()); }
+  tickClock();
+  setInterval(tickClock, 30000);
 
   panelEl.innerHTML = DATA.nav.map(item => `<a href="${item.href}">${item.label}</a>`).join('');
 
